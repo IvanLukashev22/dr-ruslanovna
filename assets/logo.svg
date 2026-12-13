@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 220" role="img" aria-label="Dr. Ruslanovna Beauty Studio">
+  <g fill="none" stroke="#4a3430" stroke-linecap="round" stroke-linejoin="round" transform="translate(4,8) scale(1.12)">
+    <path stroke-width="2.4" d="M52 36 C70 14, 108 8, 136 22 C154 32, 166 52, 168 74 C170 102, 158 128, 136 146 C122 156, 106 162, 90 164"/>
+    <path stroke-width="1.9" d="M62 48 C78 28, 112 24, 132 40 C144 50, 150 68, 148 86 C146 110, 132 130, 110 142"/>
+    <path stroke-width="2" d="M48 58 C40 90, 46 124, 68 152 C80 166, 98 176, 118 180"/>
+    <path stroke-width="2.1" d="M126 46 C138 52, 148 66, 150 82"/>
+    <path stroke-width="1.9" d="M150 82 C152 90, 150 96, 144 100"/>
+    <path stroke-width="1.8" d="M128 78 C136 74, 146 74, 156 80"/>
+    <path stroke-width="1.55" d="M136 77 L133 86"/>
+    <path stroke-width="1.55" d="M144 76 L144 86"/>
+    <path stroke-width="1.55" d="M152 78 L156 86"/>
+    <path stroke-width="1.7" d="M138 108 C144 114, 152 114, 158 107"/>
+    <path stroke-width="2.1" d="M144 100 C142 116, 132 132, 114 142 C100 150, 84 152, 70 148"/>
+    <path stroke-width="1.8" d="M108 144 C112 158, 120 170, 132 178"/>
+  </g>
+  <!-- short divider aligned to text -->
+  <line x1="235" y1="78" x2="235" y2="148" stroke="#b88f98" stroke-width="1.5"/>
+  <text x="258" y="108" font-family="Georgia, 'Times New Roman', serif" font-size="44" font-style="italic" fill="#4a3430">Dr. Ruslanovna</text>
+  <text x="258" y="148" font-family="Arial, Helvetica, sans-serif" font-size="13" letter-spacing="4.5" fill="#b88f98">BEAUTY STUDIO</text>
+</svg>

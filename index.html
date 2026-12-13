@@ -1,0 +1,1396 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Dr. Ruslanovna — Beauty Studio на Арбате</title>
+  <meta name="description" content="Dr. Ruslanovna — инъекционная косметология на Арбате: губы, ботокс, биоревитализация. Москва, Поварская 10с1. 10:00–22:00.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Great+Vibes&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream: #f3e6df;
+      --cream-2: #f5e9e3;
+      --paper: #fff7f2;
+      --btn: #c9b3a6;
+      --btn-d: #b89d8f;
+      --ink: #5c4a44;
+      --muted: #8d7972;
+      --line: rgba(92,74,68,.12);
+      --max: 1140px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: Outfit, system-ui, sans-serif;
+      font-weight: 400;
+      color: var(--ink);
+      background: var(--cream);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; border: 0; background: none; cursor: pointer; }
+    .wrap { width: min(calc(100% - 48px), var(--max)); margin: 0 auto; }
+    .serif { font-family: "Cormorant Garamond", Georgia, serif; }
+
+    /* ===== HEADER ===== */
+    .top {
+      position: absolute;
+      inset: 0 0 auto;
+      z-index: 30;
+      padding: 20px 0;
+    }
+    .top .wrap { position: relative; }
+    .top__row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .brand img {
+      width: 48px;
+      height: 48px;
+      object-fit: contain;
+    }
+    .brand__line {
+      width: 1px;
+      height: 28px;
+      background: var(--muted);
+      opacity: .55;
+      flex-shrink: 0;
+    }
+    .brand b {
+      font-family: "Cormorant Garamond", serif;
+      font-style: italic;
+      font-weight: 500;
+      font-size: 22px;
+      line-height: 1;
+      display: block;
+    }
+    .brand small {
+      display: block;
+      font-size: 8.5px;
+      letter-spacing: .26em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+    .bar .brand img { width: 36px; height: 36px; }
+    .bar .brand b { font-size: 18px; }
+    .menu {
+      display: none;
+      gap: 22px;
+      font-size: 13px;
+      font-weight: 400;
+    }
+    .menu a {
+      position: relative;
+    }
+    .menu a::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; bottom: -4px;
+      height: 1px;
+      background: #c4a090;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .45s cubic-bezier(.22,1,.36,1);
+    }
+    .menu a:hover::after { transform: scaleX(1); }
+    .top .menu {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+    .book-mini {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      background: var(--paper);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 9px 18px;
+      font-size: 13px;
+      box-shadow: 0 6px 20px rgba(92,78,69,.08);
+    }
+    .burger {
+      width: 42px; height: 42px; border-radius: 50%; background: var(--paper);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+      position: relative; z-index: 60;
+    }
+    .burger span {
+      display: block;
+      width: 16px; height: 1.5px;
+      background: var(--ink);
+      border-radius: 2px;
+      transition: transform .25s, opacity .2s;
+    }
+    .burger.is-open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    .burger.is-open span:nth-child(2) { opacity: 0; }
+    .burger.is-open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+    .drawer {
+      display: flex;
+      position: fixed; inset: 0; z-index: 50;
+      background: #f3e6df;
+      padding: calc(88px + env(safe-area-inset-top)) 28px 40px;
+      flex-direction: column;
+      visibility: hidden;
+      pointer-events: none;
+      clip-path: circle(0 at calc(100% - 36px) 36px);
+      transition: clip-path .7s cubic-bezier(.76,0,.24,1), visibility .7s;
+    }
+    .drawer.open {
+      visibility: visible;
+      pointer-events: auto;
+      clip-path: circle(150% at calc(100% - 36px) 36px);
+    }
+    .drawer nav { display: flex; flex-direction: column; gap: 2px; }
+    .drawer nav a {
+      display: block;
+      font-size: 32px;
+      padding: 12px 0;
+      font-family: "Cormorant Garamond", serif;
+      border-bottom: 1px solid var(--line);
+      transform: translateY(18px);
+      opacity: 0;
+    }
+    .drawer.open nav a {
+      animation: drawerLink .7s cubic-bezier(.22,1,.36,1) both;
+    }
+    .drawer.open nav a:nth-child(1) { animation-delay: .12s; }
+    .drawer.open nav a:nth-child(2) { animation-delay: .18s; }
+    .drawer.open nav a:nth-child(3) { animation-delay: .24s; }
+    .drawer.open nav a:nth-child(4) { animation-delay: .3s; }
+    .drawer.open nav a:nth-child(5) { animation-delay: .36s; }
+    @keyframes drawerLink {
+      to { transform: none; opacity: 1; }
+    }
+    .drawer .btn { margin-top: auto; align-self: flex-start; }
+    .mbar { display: none; }
+
+    /* ===== HERO ===== */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background: var(--cream);
+    }
+    .hero__shot {
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 62%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 28% 14%;
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 22%);
+      mask-image: linear-gradient(90deg, transparent 0%, #000 22%);
+      will-change: transform;
+      animation: shotBreath 22s ease-in-out infinite alternate;
+    }
+    @keyframes shotBreath {
+      from { transform: scale(1) translate3d(0,0,0); }
+      to { transform: scale(1.055) translate3d(-1.4%, 1.2%, 0); }
+    }
+    .hero__veil {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        linear-gradient(90deg,
+          var(--cream) 0%,
+          var(--cream) 36%,
+          rgba(243,230,223,.55) 44%,
+          rgba(243,230,223,.18) 50%,
+          transparent 58%
+        ),
+        linear-gradient(180deg,
+          transparent 0%,
+          transparent 82%,
+          var(--cream-2) 100%
+        );
+    }
+    .hero__orchids {
+      position: absolute;
+      left: -70px; top: 0;
+      width: 280px; height: 100%;
+      object-fit: cover;
+      object-position: left center;
+      z-index: 2;
+      mask-image: linear-gradient(90deg,#000 28%,transparent 88%);
+      -webkit-mask-image: linear-gradient(90deg,#000 28%,transparent 88%);
+      pointer-events: none;
+      animation: orchidSway 16s ease-in-out infinite alternate;
+    }
+    @keyframes orchidSway {
+      from { transform: translate3d(0,0,0) rotate(0deg); }
+      to { transform: translate3d(10px, 8px, 0) rotate(1.4deg); }
+    }
+    .petals {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .petals i {
+      position: absolute;
+      top: -8%;
+      width: 9px;
+      height: 14px;
+      border-radius: 70% 0 70% 70%;
+      background: linear-gradient(135deg, rgba(255,247,242,.7), rgba(196,160,144,.38));
+      transform: rotate(35deg);
+      animation: petalFall linear infinite;
+      opacity: .55;
+    }
+    .petals i:nth-child(1) { left: 12%; animation-duration: 14s; animation-delay: -2s; }
+    .petals i:nth-child(2) { left: 28%; width: 7px; height: 11px; animation-duration: 18s; animation-delay: -8s; opacity: .35; }
+    .petals i:nth-child(3) { left: 46%; animation-duration: 16s; animation-delay: -5s; }
+    .petals i:nth-child(4) { left: 63%; width: 6px; height: 10px; animation-duration: 20s; animation-delay: -11s; opacity: .28; }
+    .petals i:nth-child(5) { left: 78%; animation-duration: 15s; animation-delay: -3s; }
+    .petals i:nth-child(6) { left: 88%; width: 8px; height: 12px; animation-duration: 22s; animation-delay: -9s; opacity: .32; }
+    @keyframes petalFall {
+      0% { transform: translate3d(0,-10%,0) rotate(20deg); }
+      50% { transform: translate3d(28px, 55vh, 0) rotate(140deg); }
+      100% { transform: translate3d(-18px, 110vh, 0) rotate(260deg); }
+    }
+    .hero__copy {
+      position: relative;
+      z-index: 3;
+      padding: 108px 0 72px;
+      max-width: 460px;
+    }
+    .hero h1 {
+      font-size: clamp(36px, 4.6vw, 54px);
+      font-weight: 500;
+      line-height: 1.12;
+      letter-spacing: -.01em;
+      margin-bottom: 16px;
+    }
+    .hero h1 .clip {
+      display: block;
+      overflow: hidden;
+    }
+    .hero h1 .clip > span {
+      display: block;
+      animation: lineUp 1.15s cubic-bezier(.22,1,.36,1) both;
+    }
+    .hero h1 .clip:nth-child(2) > span { animation-delay: .14s; }
+    .hero h1 .clip:nth-child(3) > span { animation-delay: .28s; }
+    @keyframes lineUp {
+      from { transform: translateY(108%); }
+      to { transform: none; }
+    }
+    .hero h1 i { font-style: italic; font-weight: 500; }
+    .hero__lead {
+      font-size: 14.5px;
+      color: var(--muted);
+      max-width: 34ch;
+      margin-bottom: 22px;
+      font-weight: 300;
+      clip-path: inset(0 100% 0 0);
+      animation: wipeIn 1s .5s cubic-bezier(.22,1,.36,1) forwards;
+    }
+    @keyframes wipeIn {
+      to { clip-path: inset(0 0 0 0); }
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border-radius: 999px;
+      padding: 11px 22px;
+      font-size: 14px;
+      background: var(--btn);
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+      transition: background .35s, transform .35s cubic-bezier(.22,1,.36,1);
+    }
+    .btn::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(105deg, transparent 38%, rgba(255,255,255,.32) 50%, transparent 62%);
+      transform: translateX(-130%);
+      pointer-events: none;
+    }
+    .btn:hover { background: var(--btn-d); }
+    .btn:hover::after { animation: shine .7s ease; }
+    @keyframes shine {
+      to { transform: translateX(130%); }
+    }
+    .hero .btn {
+      animation: btnSettle 1s .7s cubic-bezier(.22,1,.36,1) both;
+    }
+    @keyframes btnSettle {
+      from { transform: translateY(16px); opacity: 0; }
+      to { transform: none; opacity: 1; }
+    }
+    .trust {
+      display: flex;
+      gap: 22px;
+      margin-top: 42px;
+      animation: btnSettle 1s .9s cubic-bezier(.22,1,.36,1) both;
+    }
+    .trust div {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--muted);
+      max-width: 138px;
+      line-height: 1.3;
+    }
+    .ico {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: rgba(255,247,242,.78);
+      display: grid; place-items: center;
+      color: var(--btn-d);
+      flex-shrink: 0;
+    }
+    .wave { position: absolute; left: 0; right: 0; bottom: -1px; height: 64px; z-index: 4; }
+    .wave svg { width: 100%; height: 100%; display: block; }
+
+    /* ===== SERVICES ===== */
+    .block { background: var(--cream-2); padding: 8px 0 56px; }
+    .h2 {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      font-size: 34px;
+      font-weight: 500;
+      text-align: center;
+      margin: 0 0 28px;
+      white-space: nowrap;
+    }
+    .h2::before,
+    .h2::after {
+      content: "";
+      width: min(88px, 12vw);
+      height: 1px;
+      background: #c4a090;
+      opacity: .55;
+      flex-shrink: 0;
+    }
+    .h2::before {
+      background: linear-gradient(90deg, transparent, #c4a090);
+      opacity: 1;
+      transform: scaleX(0);
+      transform-origin: right;
+    }
+    .h2::after {
+      background: linear-gradient(90deg, #c4a090, transparent);
+      opacity: 1;
+      transform: scaleX(0);
+      transform-origin: left;
+    }
+    .h2.is-in::before,
+    .h2.is-in::after {
+      transform: scaleX(1);
+      transition: transform .9s cubic-bezier(.22,1,.36,1);
+    }
+    .svc {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+    }
+    .svc a {
+      background: var(--paper);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 14px 34px rgba(92,78,69,.06);
+      transition: transform .55s cubic-bezier(.22,1,.36,1), box-shadow .55s;
+    }
+    .svc img {
+      width: 100%;
+      aspect-ratio: 1 / 1.02;
+      object-fit: cover;
+      object-position: 50% 18%;
+      clip-path: inset(8% 8% 8% 8%);
+      transform: scale(1.1);
+      filter: saturate(.92);
+      transition: clip-path 1.15s cubic-bezier(.22,1,.36,1), transform 1.2s cubic-bezier(.22,1,.36,1), filter .8s;
+    }
+    .svc.is-in img {
+      clip-path: inset(0);
+      transform: none;
+      filter: none;
+    }
+    .svc.is-in a:nth-child(2) img { transition-delay: .08s; }
+    .svc.is-in a:nth-child(3) img { transition-delay: .16s; }
+    .svc.is-in a:nth-child(4) img { transition-delay: .24s; }
+    .svc.is-in a:nth-child(5) img { transition-delay: .32s; }
+    @media (hover: hover) and (pointer: fine) {
+      .svc a:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 22px 40px rgba(92,78,69,.12);
+      }
+      .svc.is-in a:hover img { transform: scale(1.06); }
+      .svc a:hover .go {
+        transform: rotate(-40deg);
+        background: var(--btn);
+        color: #fff;
+      }
+    }
+    .svc img.svc-head { object-position: 50% 8%; }
+    .svc__meta {
+      padding: 12px 14px 14px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .svc h3 { font-size: 16px; font-weight: 500; line-height: 1.2; }
+    .svc p { font-size: 12.5px; color: var(--muted); margin-top: 3px; }
+    .go {
+      width: 30px; height: 30px; border-radius: 50%;
+      background: #ead9d0;
+      display: grid; place-items: center;
+      font-size: 14px;
+      flex-shrink: 0;
+      transition: transform .45s cubic-bezier(.22,1,.36,1), background .35s, color .35s;
+    }
+
+    /* ===== ABOUT ===== */
+    .about { background: var(--cream-2); padding: 8px 0 64px; }
+    .duo {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+    .about-card {
+      position: relative;
+      overflow: hidden;
+      background: #f0ddd6;
+      border-radius: 28px;
+      min-height: 280px;
+      display: flex;
+      align-items: center;
+    }
+    .about-card__bg {
+      position: absolute;
+      top: 0; right: 0; bottom: 0;
+      width: 58%;
+      object-fit: cover;
+      object-position: 50% 10%;
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 32%);
+      mask-image: linear-gradient(90deg, transparent 0%, #000 32%);
+    }
+    .about-card__copy {
+      position: relative;
+      z-index: 1;
+      width: 52%;
+      padding: 32px 20px 32px 36px;
+    }
+    .about-card h2 {
+      font-size: 30px;
+      font-weight: 500;
+      margin: 0 0 14px;
+    }
+    .about-card p {
+      font-size: 14.5px;
+      color: var(--muted);
+      margin: 0 0 20px;
+      line-height: 1.65;
+    }
+    .res-card {
+      background: #f0ddd6;
+      border-radius: 28px;
+      padding: 22px 22px 20px;
+      display: flex;
+      flex-direction: column;
+    }
+    .res-card h2 {
+      font-size: 28px;
+      font-weight: 500;
+      margin: 0;
+    }
+    .res-sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 4px 0 14px;
+    }
+    .ba {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      width: 100%;
+      flex: 1;
+      min-height: 180px;
+      aspect-ratio: 16 / 10;
+      user-select: none;
+    }
+    .ba > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .ba__cut { position: absolute; inset: 0; width: 50%; overflow: hidden; }
+    .ba__cut img { width: var(--full, 100%); height: 100%; max-width: none; object-fit: cover; }
+    .ba__bar {
+      position: absolute; top: 0; bottom: 0; left: 50%;
+      width: 2px; background: #fff; transform: translateX(-50%);
+    }
+    .ba__knob {
+      position: absolute; top: 50%; left: 50%;
+      width: 38px; height: 38px; border-radius: 50%;
+      background: #fff; transform: translate(-50%,-50%);
+      display: grid; place-items: center;
+      box-shadow: 0 4px 14px rgba(0,0,0,.12);
+      color: var(--btn-d); font-size: 16px;
+    }
+    .ba input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; margin: 0; }
+
+    /* ===== REVIEWS ===== */
+    .rev { background: var(--cream-2); padding: 4px 0 56px; }
+    .rev__row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .card {
+      background: var(--paper);
+      border-radius: 20px;
+      padding: 18px 18px 16px;
+      box-shadow: 0 14px 34px rgba(92,78,69,.06);
+      display: grid;
+      grid-template-columns: 52px 1fr;
+      column-gap: 12px;
+      row-gap: 6px;
+      transform: translateY(22px);
+      opacity: 0;
+    }
+    .rev.is-in .card {
+      animation: cardIn .8s cubic-bezier(.22,1,.36,1) both;
+    }
+    .rev.is-in .card:nth-child(2) { animation-delay: .12s; }
+    .rev.is-in .card:nth-child(3) { animation-delay: .24s; }
+    @keyframes cardIn {
+      to { transform: none; opacity: 1; }
+    }
+    .card img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; grid-row: 1 / span 3; }
+    .card q { font-size: 13px; color: var(--muted); quotes: "«" "»"; }
+    .who { font-size: 12.5px; font-weight: 500; }
+    .stars { color: var(--btn); font-size: 11px; letter-spacing: 1px; }
+
+    /* ===== PRICE LIST ===== */
+    .plist-sec { background: var(--cream-2); padding: 8px 0 64px; }
+    .plist-lead {
+      text-align: center;
+      color: var(--muted);
+      font-size: 14.5px;
+      margin: -12px 0 20px;
+      font-weight: 300;
+    }
+    .plist-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin: 0 0 28px;
+    }
+    .plist-nav a {
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 12.5px;
+      background: #ead9d0;
+      color: var(--muted);
+      transition: background .3s, color .3s, transform .3s;
+    }
+    .plist-nav a:hover { transform: translateY(-1px); }
+    .plist-nav a:hover {
+      background: #e2cdc3;
+      color: var(--ink);
+    }
+    .plist-menu {
+      background: #f0ddd6;
+      border-radius: 28px;
+      padding: 10px 8px 18px;
+    }
+    .plist-block {
+      padding: 28px 32px 8px;
+      scroll-margin-top: 20px;
+    }
+    .plist-block + .plist-block {
+      border-top: 1px solid var(--line);
+    }
+    .plist-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 0 0 6px;
+    }
+    .plist-block h3 {
+      font-size: 28px;
+      font-weight: 500;
+      margin: 0;
+    }
+    .plist-note {
+      font-size: 12px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .plist {
+      list-style: none;
+      margin: 8px 0 12px;
+      max-width: 560px;
+    }
+    .plist-duo .plist,
+    .plist-wide .plist { max-width: none; }
+    .plist li {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(92,74,68,.10);
+    }
+    .plist li::after {
+      content: "";
+      order: 2;
+      flex: 1;
+      min-width: 24px;
+      height: 0;
+      border-bottom: 1px dotted rgba(196,160,144,.7);
+      transform: scaleX(0);
+      transform-origin: left;
+      align-self: center;
+      margin-bottom: 6px;
+    }
+    .plist-block.is-in li::after {
+      transform: scaleX(1);
+      transition: transform .8s cubic-bezier(.22,1,.36,1);
+    }
+    .plist-block.is-in li:nth-child(2)::after { transition-delay: .05s; }
+    .plist-block.is-in li:nth-child(3)::after { transition-delay: .1s; }
+    .plist-block.is-in li:nth-child(4)::after { transition-delay: .15s; }
+    .plist li:last-child { border-bottom: 0; }
+    .plist .nm {
+      font-size: 15px;
+      min-width: 0;
+      order: 1;
+    }
+    .plist .nm i {
+      font-style: normal;
+      color: var(--muted);
+      font-size: 12.5px;
+      margin-left: 8px;
+    }
+    .plist .nm small {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 2px;
+    }
+    .plist .sum {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 22px;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      text-align: right;
+      min-width: 7.2ch;
+      order: 3;
+      clip-path: inset(0 0 0 100%);
+    }
+    .plist-block.is-in .sum {
+      clip-path: inset(0);
+      transition: clip-path .7s cubic-bezier(.22,1,.36,1) .15s;
+    }
+    .plist-duo {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px 48px;
+      margin-top: 4px;
+    }
+    .plist-duo h4 {
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 10px 0 0;
+    }
+    .plist-duo .plist-col + .plist-col {
+      border-left: 1px solid var(--line);
+      padding-left: 48px;
+    }
+    @media (min-width: 900px) {
+      .plist-wide .plist {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        column-gap: 48px;
+      }
+      .plist-wide .plist li:nth-last-child(2):nth-child(odd) { border-bottom: 0; }
+    }
+
+    /* ===== FOOTER ===== */
+    .foot { background: var(--cream); padding: 8px 0 0; }
+    .foot__grid {
+      display: grid;
+      grid-template-columns: 1.1fr .75fr 1fr;
+      gap: 28px;
+      align-items: center;
+      padding-bottom: 28px;
+    }
+    .foot h2 {
+      font-size: 32px;
+      font-weight: 500;
+      line-height: 1.18;
+      margin-bottom: 8px;
+    }
+    .foot h2 + p { color: var(--muted); font-size: 14px; margin-bottom: 20px; }
+    .info { display: grid; gap: 12px; font-size: 14px; }
+    .info span { display: block; font-size: 12px; color: var(--muted); }
+    .soc { display: flex; gap: 8px; margin-top: 6px; }
+    .soc a {
+      width: 34px; height: 34px; border-radius: 50%;
+      background: rgba(255,247,242,.75);
+      display: grid; place-items: center;
+    }
+    .still-wrap {
+      position: relative;
+      border-radius: 22px;
+      overflow: hidden;
+      min-height: 180px;
+    }
+    .still {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      display: block;
+    }
+    .still-wrap::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(90deg,
+        var(--cream) 0%,
+        rgba(243,230,223,.88) 18%,
+        rgba(243,230,223,.35) 42%,
+        transparent 68%
+      );
+    }
+    .bar {
+      border-top: 1px solid var(--line);
+      padding: 16px 0 20px;
+    }
+    .bar__row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .bar .menu { font-size: 12.5px; gap: 18px; }
+    .script {
+      font-family: "Great Vibes", cursive;
+      font-size: 28px;
+      color: #c4a090;
+      clip-path: inset(0 100% 0 0);
+    }
+    .script.is-in {
+      clip-path: inset(0);
+      transition: clip-path 1.5s cubic-bezier(.22,1,.36,1);
+    }
+    .wave svg path {
+      transform-origin: center;
+      animation: waveSoft 8s ease-in-out infinite alternate;
+    }
+    @keyframes waveSoft {
+      from { d: path("M0 42c240 38 420-28 720 0 300 28 480 10 720-8v46H0z"); }
+      to { d: path("M0 50c240 18 420 8 720-6 300-14 480 18 720 6v46H0z"); }
+    }
+
+    @media (min-width: 960px) {
+      .menu, .book-mini { display: flex; }
+      .burger { display: none; }
+    }
+    @media (max-width: 1100px) {
+      .svc { grid-template-columns: repeat(3, 1fr); }
+      .foot__grid { grid-template-columns: 1fr 1fr; }
+      .still-wrap { grid-column: 1 / -1; }
+      .duo { grid-template-columns: 1.2fr 1fr; }
+      .hero__shot { width: 70%; object-position: 32% 12%; }
+    }
+    @media (max-width: 959px) {
+      .hero__shot { width: 100%; object-position: 62% 12%; }
+      .hero__copy { padding: 96px 0 56px; }
+      .hero__orchids { display: none; }
+      .svc { grid-template-columns: 1fr 1fr; }
+      .foot__grid, .rev__row { grid-template-columns: 1fr; }
+      .still-wrap::after {
+        background: linear-gradient(180deg,
+          var(--cream) 0%,
+          rgba(243,230,223,.55) 22%,
+          transparent 55%
+        );
+      }
+      .duo { grid-template-columns: 1fr; }
+      .about-card { min-height: 240px; }
+      .about-card__copy { width: 60%; padding: 24px; }
+      .trust { flex-wrap: wrap; }
+    }
+    @media (max-width: 759px) {
+      html, body { overflow-x: hidden; }
+      body { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
+      .wrap { width: min(calc(100% - 40px), var(--max)); }
+      .top { padding: calc(12px + env(safe-area-inset-top)) 0 12px; }
+      .brand img { width: 40px; height: 40px; }
+      .brand b { font-size: 18px; }
+      .brand small { font-size: 7.5px; letter-spacing: .2em; }
+
+      .hero { min-height: 100svh; }
+      .hero__shot {
+        width: 100%;
+        height: 100%;
+        min-height: 100svh;
+        object-position: 68% 10%;
+        -webkit-mask-image: none;
+        mask-image: none;
+      }
+      .hero__veil {
+        background: linear-gradient(180deg,
+          rgba(243,230,223,.2) 0%,
+          rgba(243,230,223,.12) 38%,
+          rgba(243,230,223,.72) 68%,
+          var(--cream) 88%
+        );
+      }
+      .hero .wrap {
+        display: flex;
+        min-height: 100svh;
+        align-items: flex-end;
+      }
+      .hero__copy {
+        padding: 0 0 calc(88px + env(safe-area-inset-bottom));
+        max-width: none;
+      }
+      .hero h1 { font-size: clamp(34px, 11vw, 46px); }
+      .hero__shot { animation: none; }
+      .petals { display: none; }
+      .hero__lead { max-width: 36ch; font-size: 14px; }
+      .trust {
+        flex-direction: column;
+        gap: 10px;
+        margin-top: 22px;
+      }
+      .trust div { max-width: none; font-size: 13px; }
+      .wave { height: 48px; }
+
+      .block { padding: 12px 0 36px; }
+      .h2 { font-size: 28px; gap: 10px; margin-bottom: 18px; white-space: normal; }
+      .h2::before, .h2::after { width: 24px; }
+
+      .svc {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        gap: 12px;
+        width: 100vw;
+        margin-left: calc(50% - 50vw);
+        padding: 2px 20px 18px;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+      }
+      .svc::-webkit-scrollbar { display: none; }
+      .svc a {
+        flex: 0 0 78vw;
+        max-width: 320px;
+        scroll-snap-align: start;
+      }
+      .svc img { aspect-ratio: 4 / 5; }
+
+      .plist-sec { padding: 4px 0 40px; }
+      .plist-lead { font-size: 13.5px; margin: -6px 0 14px; padding: 0 8px; }
+      .plist-nav {
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        overflow-x: auto;
+        width: 100vw;
+        margin-left: calc(50% - 50vw);
+        margin-bottom: 16px;
+        padding: 0 20px 6px;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+      }
+      .plist-nav::-webkit-scrollbar { display: none; }
+      .plist-nav a { flex-shrink: 0; }
+      .plist-menu { border-radius: 22px; }
+      .plist-block { padding: 20px 18px 6px; scroll-margin-top: 16px; }
+      .plist-block h3 { font-size: 24px; }
+      .plist-duo { grid-template-columns: 1fr; gap: 0; }
+      .plist-duo .plist-col + .plist-col { border-left: 0; padding-left: 0; }
+      .plist .sum { font-size: 20px; }
+      .plist { max-width: none; }
+
+      .about { padding: 4px 0 36px; }
+      .about-card {
+        flex-direction: column;
+        align-items: stretch;
+        min-height: 0;
+      }
+      .about-card__bg {
+        position: relative;
+        width: 100%;
+        height: 260px;
+        opacity: 1;
+        object-position: 50% 12%;
+        -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 100%);
+        mask-image: linear-gradient(180deg, #000 55%, transparent 100%);
+      }
+      .about-card__copy {
+        width: 100%;
+        padding: 8px 22px 24px;
+      }
+      .about-card h2 { font-size: 28px; }
+      .res-card { padding: 20px 18px 18px; }
+      .res-card h2 { font-size: 26px; }
+      .ba { min-height: 220px; }
+
+      .rev { padding: 4px 0 36px; }
+      .rev__row {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        gap: 12px;
+        width: 100vw;
+        margin-left: calc(50% - 50vw);
+        padding: 2px 20px 12px;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+      }
+      .rev__row::-webkit-scrollbar { display: none; }
+      .rev .card {
+        flex: 0 0 82vw;
+        max-width: 340px;
+        scroll-snap-align: start;
+      }
+
+      .foot__grid { gap: 22px; padding: 28px 0 20px; }
+      .foot h2 { font-size: 30px; }
+      .still-wrap { order: 2; min-height: 160px; }
+      .info { order: 3; gap: 16px; }
+      .bar { padding: 14px 0 calc(12px + env(safe-area-inset-bottom)); }
+      .bar .menu { display: none; }
+      .bar__row { justify-content: space-between; }
+      .script { font-size: 24px; }
+
+      .mbar {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: fixed;
+        left: 16px;
+        right: 16px;
+        bottom: calc(14px + env(safe-area-inset-bottom));
+        z-index: 40;
+        height: 50px;
+        border-radius: 999px;
+        background: var(--btn);
+        color: #fff;
+        font-size: 15px;
+        box-shadow: 0 12px 30px rgba(92,78,69,.22);
+      }
+      body:has(.drawer.open) .mbar { opacity: 0; pointer-events: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top__row">
+      <a class="brand" href="#top" aria-label="Dr. Ruslanovna Beauty Studio">
+        <img src="assets/logo-face-icon.png" alt="" width="96" height="96">
+        <span class="brand__line" aria-hidden="true"></span>
+        <span>
+          <b>Dr. Ruslanovna</b>
+          <small>Beauty Studio</small>
+        </span>
+      </a>
+      <nav class="menu">
+        <a href="#services">Услуги</a>
+        <a href="#about">О косметологе</a>
+        <a href="#reviews">Отзывы</a>
+        <a href="#prices">Цены</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+      <a class="book-mini" href="https://instagram.com/_dr.ruslanovna_?utm_medium=copy_link" target="_blank" rel="noopener noreferrer">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>
+        Записаться
+      </a>
+      <button class="burger" id="burger" aria-label="Меню" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="drawer" id="drawer">
+    <nav>
+      <a href="#services">Услуги</a>
+      <a href="#about">О косметологе</a>
+      <a href="#reviews">Отзывы</a>
+      <a href="#prices">Цены</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <a class="btn" href="https://instagram.com/_dr.ruslanovna_?utm_medium=copy_link" target="_blank" rel="noopener noreferrer">Записаться в Direct →</a>
+  </div>
+
+  <main id="top">
+    <section class="hero">
+      <img class="hero__shot" src="img/hero.jpg" alt="Уход за лицом">
+      <div class="hero__veil"></div>
+      <img class="hero__orchids" src="img/orchids.jpg" alt="">
+      <div class="petals" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="wrap">
+        <div class="hero__copy">
+          <h1 class="serif">
+            <span class="clip"><span>Красота</span></span>
+            <span class="clip"><span>начинается</span></span>
+            <span class="clip"><span>с <i>заботы о себе</i> ♡</span></span>
+          </h1>
+          <p class="hero__lead">Профессиональный уход за кожей, индивидуальный подход и естественная красота</p>
+          <a class="btn" href="https://instagram.com/_dr.ruslanovna_?utm_medium=copy_link" target="_blank" rel="noopener noreferrer">Записаться на процедуру →</a>
+          <div class="trust">
+            <div>
+              <span class="ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l2.5 1.5"/></svg></span>
+              Современные методики
+            </div>
+            <div>
+              <span class="ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3l1.6 4.8H18l-3.8 2.9 1.5 4.8L12 13.4 8.3 15.5l1.5-4.8L6 7.8h4.4z"/></svg></span>
+              Премиальная косметика
+            </div>
+            <div>
+              <span class="ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 20s-7-4.2-7-10a4.5 4.5 0 018-2 4.5 4.5 0 018 2c0 5.8-7 10-7 10z"/></svg></span>
+              Безопасность и комфорт
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="wave" aria-hidden="true">
+        <svg viewBox="0 0 1440 80" preserveAspectRatio="none">
+          <path fill="#f5e9e3" d="M0 42c240 38 420-28 720 0 300 28 480 10 720-8v46H0z"/>
+        </svg>
+      </div>
+    </section>
+
+    <section class="block" id="services">
+      <div class="wrap">
+        <h2 class="h2 serif" data-in>Услуги</h2>
+        <div class="svc" data-in>
+          <a href="#price-lips">
+            <img src="assets/tender-lips.jpg?v=13" alt="Увеличение губ">
+            <div class="svc__meta">
+              <div><h3 class="serif">Увеличение губ</h3><p>от 13 000 ₽</p></div>
+              <span class="go">→</span>
+            </div>
+          </a>
+          <a href="#price-contour">
+            <img class="svc-head" src="assets/tender-contour.jpg?v=16" alt="Контурная пластика">
+            <div class="svc__meta">
+              <div><h3 class="serif">Контурная пластика</h3><p>от 13 000 ₽</p></div>
+              <span class="go">→</span>
+            </div>
+          </a>
+          <a href="#price-bio">
+            <img src="assets/tender-bio.jpg?v=13" alt="Биоревитализация">
+            <div class="svc__meta">
+              <div><h3 class="serif">Биоревитализация</h3><p>от 8 500 ₽</p></div>
+              <span class="go">→</span>
+            </div>
+          </a>
+          <a href="#price-botox">
+            <img src="assets/tender-botox.jpg?v=13" alt="Ботокс">
+            <div class="svc__meta">
+              <div><h3 class="serif">Ботокс</h3><p>от 9 500 ₽</p></div>
+              <span class="go">→</span>
+            </div>
+          </a>
+          <a href="#price-fullface">
+            <img src="assets/tender-fullface.jpg?v=13" alt="Full face">
+            <div class="svc__meta">
+              <div><h3 class="serif">Full face</h3><p>от 45 000 ₽</p></div>
+              <span class="go">→</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="plist-sec" id="prices">
+      <div class="wrap">
+        <h2 class="h2 serif" data-in>Прайс</h2>
+        <p class="plist-lead">Актуальные цены. Другие препараты — по запросу на консультации.</p>
+        <nav class="plist-nav" aria-label="Разделы прайса">
+          <a href="#price-lips">Губы</a>
+          <a href="#price-contour">Контур</a>
+          <a href="#price-fullface">Full face</a>
+          <a href="#price-botox">Ботокс</a>
+          <a href="#price-lipolytic">Липолитик</a>
+          <a href="#price-bio">Биоревитализация</a>
+          <a href="#price-hair">Волосы</a>
+        </nav>
+
+        <div class="plist-menu">
+          <article class="plist-block" id="price-lips" data-in>
+            <div class="plist-head">
+              <h3 class="serif">Увеличение губ</h3>
+              <span class="plist-note">1 мл</span>
+            </div>
+            <ul class="plist">
+              <li><span class="nm">Elasty <i>Корея</i></span><span class="sum">13 000 ₽</span></li>
+              <li><span class="nm">Stylage <i>Франция</i></span><span class="sum">18 000 ₽</span></li>
+              <li><span class="nm">Neauvia Intense Lips <i>Италия</i></span><span class="sum">22 000 ₽</span></li>
+            </ul>
+          </article>
+
+          <article class="plist-block" id="price-contour" data-in>
+            <div class="plist-head">
+              <h3 class="serif">Контурная пластика</h3>
+              <span class="plist-note">1 мл</span>
+            </div>
+            <div class="plist-duo">
+              <div class="plist-col">
+                <h4>Корея</h4>
+                <ul class="plist">
+                  <li><span class="nm">Скулы</span><span class="sum">14 000 ₽</span></li>
+                  <li><span class="nm">Подбородок</span><span class="sum">14 000 ₽</span></li>
+                  <li><span class="nm">Углы</span><span class="sum">14 000 ₽</span></li>
+                  <li><span class="nm">Носогубные складки</span><span class="sum">13 000 ₽</span></li>
+                </ul>
+              </div>
+              <div class="plist-col">
+                <h4>Франция</h4>
+                <ul class="plist">
+                  <li><span class="nm">Скулы</span><span class="sum">20 000 ₽</span></li>
+                  <li><span class="nm">Подбородок</span><span class="sum">20 000 ₽</span></li>
+                  <li><span class="nm">Углы</span><span class="sum">20 000 ₽</span></li>
+                </ul>
+                <h4>Носослезная борозда</h4>
+                <ul class="plist">
+                  <li><span class="nm">Швейцария</span><span class="sum">22 000 ₽</span></li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <article class="plist-block" id="price-fullface" data-in>
+            <div class="plist-head">
+              <h3 class="serif">Full face под ключ</h3>
+            </div>
+            <ul class="plist">
+              <li><span class="nm">Корея</span><span class="sum">от 45 000 ₽</span></li>
+              <li><span class="nm">Франция</span><span class="sum">от 85 000 ₽</span></li>
+            </ul>
+          </article>
+
+          <article class="plist-block" id="price-botox" data-in>
+            <div class="plist-head">
+              <h3 class="serif">Ботокс</h3>
+            </div>
+            <ul class="plist">
+              <li><span class="nm">Россия<small>лоб, межбровка</small></span><span class="sum">15 000 ₽</span></li>
+              <li><span class="nm">Россия<small>лоб, межбровка, глаза</small></span><span class="sum">16 500 ₽</span></li>
+              <li><span class="nm">Корея<small>лоб, межбровка</small></span><span class="sum">9 500 ₽</span></li>
+              <li><span class="nm">Корея<small>лоб, межбровка, глаза</small></span><span class="sum">12 500 ₽</span></li>
+              <li><span class="nm">Ботокс full face</span><span class="sum">20 000 ₽</span></li>
+            </ul>
+          </article>
+
+          <article class="plist-block" id="price-lipolytic" data-in>
+            <div class="plist-head">
+              <h3 class="serif">Липолитик</h3>
+            </div>
+            <ul class="plist">
+              <li><span class="nm">Light Fit <i>Корея</i></span><span class="sum">6 500 ₽</span></li>
+              <li><span class="nm">Phyto Slim <i>Россия</i></span><span class="sum">6 500 ₽</span></li>
+              <li><span class="nm">Пептидный коктейль</span><span class="sum">15 000 ₽</span></li>
+            </ul>
+          </article>
+
+          <article class="plist-block plist-wide" id="price-bio" data-in>
+            <div class="plist-head">
+              <h3 class="serif">Биоревитализация</h3>
+            </div>
+            <ul class="plist">
+              <li><span class="nm">Filorga NCTF 135 HA</span><span class="sum">13 000 ₽</span></li>
+              <li><span class="nm">Microcollost</span><span class="sum">23 000 ₽</span></li>
+              <li><span class="nm">MESO-WHARTON P199</span><span class="sum">15 000 ₽</span></li>
+              <li><span class="nm">Meso-Xanthin F199</span><span class="sum">15 000 ₽</span></li>
+              <li><span class="nm">Nithya Stimulate</span><span class="sum">10 000 ₽</span></li>
+              <li><span class="nm">Nucleospire DNA</span><span class="sum">8 500 ₽</span></li>
+              <li><span class="nm">Bellarti</span><span class="sum">11 000 – 18 000 ₽</span></li>
+              <li><span class="nm">Novacutan</span><span class="sum">15 000 ₽</span></li>
+              <li><span class="nm">Другие препараты</span><span class="sum">по запросу</span></li>
+            </ul>
+          </article>
+
+          <article class="plist-block" id="price-hair" data-in>
+            <div class="plist-head">
+              <h3 class="serif">Мезотерапия волос</h3>
+            </div>
+            <ul class="plist">
+              <li><span class="nm">Россия</span><span class="sum">5 500 ₽</span></li>
+              <li><span class="nm">Италия</span><span class="sum">10 000 ₽</span></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <div class="wrap duo">
+        <article class="about-card">
+          <img class="about-card__bg" src="assets/tender-portrait.jpg?v=12" alt="">
+          <div class="about-card__copy">
+            <h2 class="serif">О косметологе</h2>
+            <p>Я — врач-косметолог с медицинским образованием и опытом работы более 7 лет. Моя цель — подчеркнуть вашу естественную красоту и сохранить молодость кожи.</p>
+            <a class="btn" href="#reviews">Узнать больше →</a>
+          </div>
+        </article>
+        <aside class="res-card">
+          <h2 class="serif">Результаты</h2>
+          <p class="res-sub">До и после процедур</p>
+          <div class="ba" id="ba">
+            <img src="img/skin-before.jpg" alt="До">
+            <div class="ba__cut" id="cut"><img src="img/skin-after.jpg" alt="После" id="after"></div>
+            <div class="ba__bar" id="bar"></div>
+            <div class="ba__knob" id="knob">→</div>
+            <input type="range" min="0" max="100" value="50" aria-label="До и после">
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="rev" id="reviews" data-in>
+      <div class="wrap">
+        <h2 class="h2 serif" data-in>Отзывы клиентов</h2>
+        <div class="rev__row">
+          <article class="card">
+            <img src="img/avatar-1.jpg" alt="">
+            <q>Очень довольна результатом! Кожа стала более упругой и сияющей. Спасибо за профессионализм!</q>
+            <div class="who">Анна, 32 года</div>
+            <div class="stars">★★★★★</div>
+          </article>
+          <article class="card">
+            <img src="img/avatar-2.jpg" alt="">
+            <q>Лучший косметолог! Атмосфера, подход, результат — всё на высшем уровне.</q>
+            <div class="who">Мария, 28 лет</div>
+            <div class="stars">★★★★★</div>
+          </article>
+          <article class="card">
+            <img src="img/avatar-3.jpg" alt="">
+            <q>Забота, качество и красота. Рекомендую от всей души!</q>
+            <div class="who">Екатерина, 35 лет</div>
+            <div class="stars">★★★★★</div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot" id="contacts">
+    <div class="wrap foot__grid">
+      <div>
+        <h2 class="serif">Запишитесь на процедуру</h2>
+        <p>и подарите своей коже красоту и здоровье</p>
+        <a class="btn" href="https://instagram.com/_dr.ruslanovna_?utm_medium=copy_link" target="_blank" rel="noopener noreferrer">Записаться в Direct</a>
+      </div>
+      <div class="info">
+        <div><span>Адрес</span><b>Москва, Арбат<br>Поварская, 10с1</b></div>
+        <div><span>Режим работы</span><b>Ежедневно 10:00 – 22:00</b></div>
+        <div class="soc">
+          <a href="https://instagram.com/_dr.ruslanovna_?utm_medium=copy_link" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.6" r=".8" fill="currentColor" stroke="none"/></svg></a>
+          <a href="https://yandex.ru/maps/?text=Москва%20Поварская%2010с1" target="_blank" rel="noopener noreferrer" aria-label="Карта"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-4.4-7-10a7 7 0 0114 0c0 5.6-7 10-7 10z"/><circle cx="12" cy="11" r="2.5"/></svg></a>
+        </div>
+      </div>
+      <div class="still-wrap">
+        <img class="still" src="img/spa.jpg" alt="">
+      </div>
+    </div>
+    <div class="bar">
+      <div class="wrap bar__row">
+        <a class="brand" href="#top" aria-label="Dr. Ruslanovna Beauty Studio">
+          <img src="assets/logo-face-icon.png" alt="" width="96" height="96">
+          <span class="brand__line" aria-hidden="true"></span>
+          <span>
+            <b>Dr. Ruslanovna</b>
+            <small>Beauty Studio</small>
+          </span>
+        </a>
+        <nav class="menu">
+          <a href="#services">Услуги</a>
+          <a href="#about">О косметологе</a>
+          <a href="#reviews">Отзывы</a>
+          <a href="#prices">Цены</a>
+          <a href="#contacts">Контакты</a>
+        </nav>
+        <p class="script" data-in>Будь красивой ♡</p>
+      </div>
+    </div>
+  </footer>
+
+  <a class="mbar" href="https://instagram.com/_dr.ruslanovna_?utm_medium=copy_link" target="_blank" rel="noopener noreferrer">Записаться →</a>
+
+  <script>
+    const burger = document.getElementById('burger');
+    const drawer = document.getElementById('drawer');
+    function setMenu(open) {
+      drawer.classList.toggle('open', open);
+      burger.classList.toggle('is-open', open);
+      burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+      document.body.style.overflow = open ? 'hidden' : '';
+    }
+    burger.addEventListener('click', () => setMenu(!drawer.classList.contains('open')));
+    drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+
+    const motionOk = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reveal = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-in');
+        reveal.unobserve(entry.target);
+      });
+    }, { threshold: 0.18, rootMargin: '0px 0px -6% 0px' });
+    document.querySelectorAll('[data-in]').forEach((el) => {
+      if (!motionOk) el.classList.add('is-in');
+      else reveal.observe(el);
+    });
+
+    const ba = document.getElementById('ba');
+    const range = ba.querySelector('input');
+    const cut = document.getElementById('cut');
+    const after = document.getElementById('after');
+    const bar = document.getElementById('bar');
+    const knob = document.getElementById('knob');
+    function set(p) {
+      cut.style.width = p + '%';
+      bar.style.left = p + '%';
+      knob.style.left = p + '%';
+      after.style.width = ba.offsetWidth + 'px';
+    }
+    range.addEventListener('input', () => set(range.value));
+    addEventListener('resize', () => set(range.value));
+    set(50);
+  </script>
+</body>
+</html>
