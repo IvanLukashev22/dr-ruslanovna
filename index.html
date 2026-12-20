@@ -1,0 +1,2090 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Dr. Ruslanovna — Beauty Studio на Арбате</title>
+  <meta name="description" content="Dr. Ruslanovna — инъекционная косметология на Арбате: губы, ботокс, биоревитализация. Москва, Поварская 10с1. 10:00–22:00.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Great+Vibes&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream: #f3e6df;
+      --cream-2: #f5e9e3;
+      --paper: #fff7f2;
+      --btn: #c9b3a6;
+      --btn-d: #b89d8f;
+      --ink: #5c4a44;
+      --muted: #8d7972;
+      --line: rgba(92,74,68,.12);
+      --max: 1140px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: Outfit, system-ui, sans-serif;
+      font-weight: 400;
+      color: var(--ink);
+      background: var(--cream);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; border: 0; background: none; cursor: pointer; }
+    .wrap { width: min(calc(100% - 48px), var(--max)); margin: 0 auto; }
+    .serif { font-family: "Cormorant Garamond", Georgia, serif; }
+
+    /* ===== HEADER ===== */
+    .top {
+      position: absolute;
+      inset: 0 0 auto;
+      z-index: 30;
+      padding: 20px 0;
+    }
+    .top .wrap { position: relative; }
+    .top__row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .brand img {
+      width: 48px;
+      height: 48px;
+      object-fit: contain;
+    }
+    .brand__line {
+      width: 1px;
+      height: 28px;
+      background: var(--muted);
+      opacity: .55;
+      flex-shrink: 0;
+    }
+    .brand b {
+      font-family: "Cormorant Garamond", serif;
+      font-style: italic;
+      font-weight: 500;
+      font-size: 22px;
+      line-height: 1;
+      display: block;
+    }
+    .brand small {
+      display: block;
+      font-size: 8.5px;
+      letter-spacing: .26em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+    .bar .brand img { width: 36px; height: 36px; }
+    .bar .brand b { font-size: 18px; }
+    .menu {
+      display: none;
+      gap: 22px;
+      font-size: 13px;
+      font-weight: 400;
+    }
+    .menu a {
+      position: relative;
+    }
+    .menu a::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; bottom: -4px;
+      height: 1px;
+      background: #c4a090;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .45s cubic-bezier(.22,1,.36,1);
+    }
+    .menu a:hover::after { transform: scaleX(1); }
+    .top .menu {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+    .book-mini {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      background: var(--paper);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 9px 18px;
+      font-size: 13px;
+      box-shadow: 0 6px 20px rgba(92,78,69,.08);
+    }
+    .burger {
+      width: 42px; height: 42px; border-radius: 50%; background: var(--paper);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+      position: relative; z-index: 60;
+    }
+    .burger span {
+      display: block;
+      width: 16px; height: 1.5px;
+      background: var(--ink);
+      border-radius: 2px;
+      transition: transform .25s, opacity .2s;
+    }
+    .burger.is-open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    .burger.is-open span:nth-child(2) { opacity: 0; }
+    .burger.is-open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+    .drawer {
+      display: flex;
+      position: fixed; inset: 0; z-index: 50;
+      background: #f3e6df;
+      padding: calc(88px + env(safe-area-inset-top)) 28px 40px;
+      flex-direction: column;
+      visibility: hidden;
+      pointer-events: none;
+      clip-path: circle(0 at calc(100% - 36px) 36px);
+      transition: clip-path .7s cubic-bezier(.76,0,.24,1), visibility .7s;
+    }
+    .drawer.open {
+      visibility: visible;
+      pointer-events: auto;
+      clip-path: circle(150% at calc(100% - 36px) 36px);
+    }
+    .drawer nav { display: flex; flex-direction: column; gap: 2px; }
+    .drawer nav a {
+      display: block;
+      font-size: 32px;
+      padding: 12px 0;
+      font-family: "Cormorant Garamond", serif;
+      border-bottom: 1px solid var(--line);
+      transform: translateY(18px);
+      opacity: 0;
+    }
+    .drawer.open nav a {
+      animation: drawerLink .7s cubic-bezier(.22,1,.36,1) both;
+    }
+    .drawer.open nav a:nth-child(1) { animation-delay: .12s; }
+    .drawer.open nav a:nth-child(2) { animation-delay: .18s; }
+    .drawer.open nav a:nth-child(3) { animation-delay: .24s; }
+    .drawer.open nav a:nth-child(4) { animation-delay: .3s; }
+    .drawer.open nav a:nth-child(5) { animation-delay: .36s; }
+    @keyframes drawerLink {
+      to { transform: none; opacity: 1; }
+    }
+    .drawer .btn { margin-top: auto; align-self: flex-start; }
+    .mbar { display: none; }
+
+    /* ===== HERO ===== */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background: var(--cream);
+    }
+    .hero__shot {
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 62%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 28% 14%;
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 22%);
+      mask-image: linear-gradient(90deg, transparent 0%, #000 22%);
+      will-change: transform;
+      animation: shotBreath 22s ease-in-out infinite alternate;
+    }
+    @keyframes shotBreath {
+      from { transform: scale(1) translate3d(0,0,0); }
+      to { transform: scale(1.055) translate3d(-1.4%, 1.2%, 0); }
+    }
+    .hero__veil {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        linear-gradient(90deg,
+          var(--cream) 0%,
+          var(--cream) 36%,
+          rgba(243,230,223,.55) 44%,
+          rgba(243,230,223,.18) 50%,
+          transparent 58%
+        ),
+        linear-gradient(180deg,
+          transparent 0%,
+          transparent 82%,
+          var(--cream-2) 100%
+        );
+    }
+    .hero__orchids {
+      position: absolute;
+      left: -70px; top: 0;
+      width: 280px; height: 100%;
+      object-fit: cover;
+      object-position: left center;
+      z-index: 2;
+      mask-image: linear-gradient(90deg,#000 28%,transparent 88%);
+      -webkit-mask-image: linear-gradient(90deg,#000 28%,transparent 88%);
+      pointer-events: none;
+      animation: orchidSway 16s ease-in-out infinite alternate;
+    }
+    @keyframes orchidSway {
+      from { transform: translate3d(0,0,0) rotate(0deg); }
+      to { transform: translate3d(10px, 8px, 0) rotate(1.4deg); }
+    }
+    .petals {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .petals i {
+      position: absolute;
+      top: -8%;
+      width: 9px;
+      height: 14px;
+      border-radius: 70% 0 70% 70%;
+      background: linear-gradient(135deg, rgba(255,247,242,.7), rgba(196,160,144,.38));
+      transform: rotate(35deg);
+      animation: petalFall linear infinite;
+      opacity: .55;
+    }
+    .petals i:nth-child(1) { left: 12%; animation-duration: 14s; animation-delay: -2s; }
+    .petals i:nth-child(2) { left: 28%; width: 7px; height: 11px; animation-duration: 18s; animation-delay: -8s; opacity: .35; }
+    .petals i:nth-child(3) { left: 46%; animation-duration: 16s; animation-delay: -5s; }
+    .petals i:nth-child(4) { left: 63%; width: 6px; height: 10px; animation-duration: 20s; animation-delay: -11s; opacity: .28; }
+    .petals i:nth-child(5) { left: 78%; animation-duration: 15s; animation-delay: -3s; }
+    .petals i:nth-child(6) { left: 88%; width: 8px; height: 12px; animation-duration: 22s; animation-delay: -9s; opacity: .32; }
+    @keyframes petalFall {
+      0% { transform: translate3d(0,-10%,0) rotate(20deg); }
+      50% { transform: translate3d(28px, 55vh, 0) rotate(140deg); }
+      100% { transform: translate3d(-18px, 110vh, 0) rotate(260deg); }
+    }
+    .hero__copy {
+      position: relative;
+      z-index: 3;
+      padding: 108px 0 72px;
+      max-width: 460px;
+    }
+    .hero h1 {
+      font-size: clamp(36px, 4.6vw, 54px);
+      font-weight: 500;
+      line-height: 1.12;
+      letter-spacing: -.01em;
+      margin-bottom: 16px;
+    }
+    .hero h1 .clip {
+      display: block;
+      overflow: hidden;
+    }
+    .hero h1 .clip > span {
+      display: block;
+      animation: lineUp 1.15s cubic-bezier(.22,1,.36,1) both;
+    }
+    .hero h1 .clip:nth-child(2) > span { animation-delay: .14s; }
+    .hero h1 .clip:nth-child(3) > span { animation-delay: .28s; }
+    @keyframes lineUp {
+      from { transform: translateY(108%); }
+      to { transform: none; }
+    }
+    .hero h1 i { font-style: italic; font-weight: 500; }
+    .hero__lead {
+      font-size: 14.5px;
+      color: var(--muted);
+      max-width: 34ch;
+      margin-bottom: 22px;
+      font-weight: 300;
+      clip-path: inset(0 100% 0 0);
+      animation: wipeIn 1s .5s cubic-bezier(.22,1,.36,1) forwards;
+    }
+    @keyframes wipeIn {
+      to { clip-path: inset(0 0 0 0); }
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border-radius: 999px;
+      padding: 11px 22px;
+      font-size: 14px;
+      background: var(--btn);
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+      transition: background .35s, transform .35s cubic-bezier(.22,1,.36,1);
+    }
+    .btn::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(105deg, transparent 38%, rgba(255,255,255,.32) 50%, transparent 62%);
+      transform: translateX(-130%);
+      pointer-events: none;
+    }
+    .btn:hover { background: var(--btn-d); }
+    .btn:hover::after { animation: shine .7s ease; }
+    @keyframes shine {
+      to { transform: translateX(130%); }
+    }
+    .hero .btn {
+      animation: btnSettle 1s .7s cubic-bezier(.22,1,.36,1) both;
+    }
+    @keyframes btnSettle {
+      from { transform: translateY(16px); opacity: 0; }
+      to { transform: none; opacity: 1; }
+    }
+    .trust {
+      display: flex;
+      gap: 22px;
+      margin-top: 42px;
+      animation: btnSettle 1s .9s cubic-bezier(.22,1,.36,1) both;
+    }
+    .trust div {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--muted);
+      max-width: 138px;
+      line-height: 1.3;
+    }
+    .ico {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: rgba(255,247,242,.78);
+      display: grid; place-items: center;
+      color: var(--btn-d);
+      flex-shrink: 0;
+    }
+    .wave { position: absolute; left: 0; right: 0; bottom: -1px; height: 64px; z-index: 4; }
+    .wave svg { width: 100%; height: 100%; display: block; }
+
+    /* ===== SERVICES ===== */
+    .block { background: var(--cream-2); padding: 8px 0 56px; }
+    .h2 {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      font-size: 34px;
+      font-weight: 500;
+      text-align: center;
+      margin: 0 0 28px;
+      white-space: nowrap;
+    }
+    .h2::before,
+    .h2::after {
+      content: "";
+      width: min(88px, 12vw);
+      height: 1px;
+      background: #c4a090;
+      opacity: .55;
+      flex-shrink: 0;
+    }
+    .h2::before {
+      background: linear-gradient(90deg, transparent, #c4a090);
+      opacity: 1;
+      transform: scaleX(0);
+      transform-origin: right;
+    }
+    .h2::after {
+      background: linear-gradient(90deg, #c4a090, transparent);
+      opacity: 1;
+      transform: scaleX(0);
+      transform-origin: left;
+    }
+    .h2.is-in::before,
+    .h2.is-in::after {
+      transform: scaleX(1);
+      transition: transform .9s cubic-bezier(.22,1,.36,1);
+    }
+    .svc-lead {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13.5px;
+      font-weight: 300;
+      margin: -12px 0 20px;
+    }
+    .svc {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+    }
+    .svc-card {
+      background: var(--paper);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 14px 34px rgba(92,78,69,.06);
+      text-align: left;
+      width: 100%;
+      transition: transform .55s cubic-bezier(.22,1,.36,1), box-shadow .55s;
+    }
+    .svc img {
+      width: 100%;
+      aspect-ratio: 1 / 1.02;
+      object-fit: cover;
+      object-position: 50% 18%;
+      clip-path: inset(8% 8% 8% 8%);
+      transform: scale(1.1);
+      filter: saturate(.92);
+      transition: clip-path 1.15s cubic-bezier(.22,1,.36,1), transform 1.2s cubic-bezier(.22,1,.36,1), filter .8s;
+    }
+    .svc.is-in img {
+      clip-path: inset(0);
+      transform: none;
+      filter: none;
+    }
+    .svc.is-in .svc-card:nth-child(2) img { transition-delay: .08s; }
+    .svc.is-in .svc-card:nth-child(3) img { transition-delay: .16s; }
+    .svc.is-in .svc-card:nth-child(4) img { transition-delay: .24s; }
+    .svc.is-in .svc-card:nth-child(5) img { transition-delay: .32s; }
+    @media (hover: hover) and (pointer: fine) {
+      .svc-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 22px 40px rgba(92,78,69,.12);
+      }
+      .svc.is-in .svc-card:hover img { transform: scale(1.06); }
+      .svc-card:hover .go {
+        transform: rotate(-40deg);
+        background: var(--btn);
+        color: #fff;
+      }
+    }
+    .svc-card.is-open {
+      box-shadow: 0 18px 36px rgba(92,78,69,.14);
+      outline: 1px solid rgba(196,160,144,.45);
+    }
+    .svc-card.is-open .go {
+      transform: rotate(90deg);
+      background: var(--btn);
+      color: #fff;
+    }
+    .svc img.svc-lips { object-position: 58% 38%; }
+    .svc img.svc-head { object-position: 58% 16%; }
+    .svc img.svc-bio { object-position: 78% 48%; }
+    .svc img.svc-botox { object-position: 34% 22%; }
+    .svc img.svc-face { object-position: 42% 14%; }
+    .svc__meta {
+      padding: 12px 14px 14px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .svc h3 { font-size: 16px; font-weight: 500; line-height: 1.2; }
+    .svc p { font-size: 12.5px; color: var(--muted); margin-top: 3px; }
+    .go {
+      width: 30px; height: 30px; border-radius: 50%;
+      background: #ead9d0;
+      display: grid; place-items: center;
+      font-size: 14px;
+      flex-shrink: 0;
+      transition: transform .45s cubic-bezier(.22,1,.36,1), background .35s, color .35s;
+    }
+    .svc-extra {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .svc-extra .svc-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 16px 16px 18px;
+      border-radius: 18px;
+    }
+    .svc-extra h3 { font-size: 18px; }
+    .svc-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      margin-top: 0;
+      transition:
+        grid-template-rows .82s cubic-bezier(.16, 1, .3, 1),
+        margin-top .82s cubic-bezier(.16, 1, .3, 1);
+    }
+    .svc-panel.open {
+      grid-template-rows: 1fr;
+      margin-top: 16px;
+    }
+    .svc-panel:not(.open) { pointer-events: none; }
+    .svc-panel__clip { overflow: hidden; min-height: 0; padding-top: 10px; }
+    .svc-panel__sheet {
+      background: #f0ddd6;
+      border-radius: 24px;
+      padding: 20px 24px 18px;
+      transform-origin: var(--ox, 50%) 0;
+      transform: translateY(-18px) scale(.975);
+      opacity: 0;
+      filter: blur(2px);
+      transition:
+        transform .78s cubic-bezier(.16, 1, .3, 1) .04s,
+        opacity .55s ease .08s,
+        filter .55s ease .08s;
+      position: relative;
+    }
+    .svc-panel.open .svc-panel__sheet {
+      transform: none;
+      opacity: 1;
+      filter: none;
+    }
+    .svc-panel.is-swap .svc-panel__sheet {
+      animation: sheetSwap .46s cubic-bezier(.16, 1, .3, 1);
+    }
+    .svc-panel__sheet::before {
+      content: "";
+      position: absolute;
+      top: -7px;
+      left: var(--ox, 50%);
+      width: 14px;
+      height: 14px;
+      background: #f0ddd6;
+      transform: translateX(-50%) rotate(45deg) scale(.4);
+      border-radius: 3px;
+      opacity: 0;
+      transition: transform .5s cubic-bezier(.16, 1, .3, 1) .16s, opacity .35s ease .16s, left .45s cubic-bezier(.16, 1, .3, 1);
+    }
+    .svc-panel.open .svc-panel__sheet::before {
+      transform: translateX(-50%) rotate(45deg) scale(1);
+      opacity: 1;
+    }
+    .svc-panel.open .plist-head,
+    .svc-panel.open .plist li,
+    .svc-panel.open .plist-col h4,
+    .svc-panel.open .btn {
+      animation: priceRise .62s cubic-bezier(.16, 1, .3, 1) both;
+    }
+    .svc-panel.open .plist-head { animation-delay: .12s; }
+    .svc-panel.open .plist-col h4 { animation-delay: .16s; }
+    .svc-panel.open .plist li:nth-child(1) { animation-delay: .18s; }
+    .svc-panel.open .plist li:nth-child(2) { animation-delay: .24s; }
+    .svc-panel.open .plist li:nth-child(3) { animation-delay: .3s; }
+    .svc-panel.open .plist li:nth-child(4) { animation-delay: .36s; }
+    .svc-panel.open .plist li:nth-child(5) { animation-delay: .42s; }
+    .svc-panel.open .plist li:nth-child(6) { animation-delay: .48s; }
+    .svc-panel.open .btn { animation-delay: .34s; }
+    @keyframes priceRise {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: none; }
+    }
+    @keyframes sheetSwap {
+      0% { opacity: 1; transform: none; filter: none; }
+      40% { opacity: 0; transform: translateY(8px); filter: blur(1px); }
+      100% { opacity: 1; transform: none; filter: none; }
+    }
+    .svc-panel__top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 4px;
+    }
+    .plist-slot { flex: 1; min-width: 0; }
+    .svc-extra p { font-size: 12.5px; color: var(--muted); margin-top: 3px; }
+    .svc-close {
+      width: 34px; height: 34px; border-radius: 50%;
+      background: rgba(255,247,242,.7);
+      color: var(--ink);
+      display: grid; place-items: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+    .svc-panel .btn { margin-top: 8px; }
+
+    /* ===== ABOUT ===== */
+    .about { background: var(--cream-2); padding: 8px 0 64px; }
+    .duo {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+    .about-card {
+      position: relative;
+      overflow: hidden;
+      background: #f0ddd6;
+      border-radius: 28px;
+      min-height: 280px;
+      display: flex;
+      align-items: center;
+    }
+    .about-card__bg {
+      position: absolute;
+      top: 0; right: 0; bottom: 0;
+      width: 58%;
+      object-fit: cover;
+      object-position: 58% 8%;
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 32%);
+      mask-image: linear-gradient(90deg, transparent 0%, #000 32%);
+    }
+    .about-card__copy {
+      position: relative;
+      z-index: 1;
+      width: 52%;
+      padding: 32px 20px 32px 36px;
+    }
+    .about-card h2 {
+      font-size: 30px;
+      font-weight: 500;
+      margin: 0 0 14px;
+    }
+    .about-card p {
+      font-size: 14.5px;
+      color: var(--muted);
+      margin: 0 0 20px;
+      line-height: 1.65;
+    }
+    .res-card {
+      background: #f0ddd6;
+      border-radius: 28px;
+      padding: 22px 22px 20px;
+      display: flex;
+      flex-direction: column;
+    }
+    .res-card h2 {
+      font-size: 28px;
+      font-weight: 500;
+      margin: 0;
+    }
+    .res-sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 4px 0 14px;
+    }
+    .ba {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      width: 100%;
+      flex: 1;
+      min-height: 180px;
+      aspect-ratio: 16 / 10;
+      user-select: none;
+    }
+    .ba > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .ba__cut { position: absolute; inset: 0; width: 50%; overflow: hidden; }
+    .ba__cut img { width: var(--full, 100%); height: 100%; max-width: none; object-fit: cover; }
+    .ba__bar {
+      position: absolute; top: 0; bottom: 0; left: 50%;
+      width: 2px; background: #fff; transform: translateX(-50%);
+    }
+    .ba__knob {
+      position: absolute; top: 50%; left: 50%;
+      width: 38px; height: 38px; border-radius: 50%;
+      background: #fff; transform: translate(-50%,-50%);
+      display: grid; place-items: center;
+      box-shadow: 0 4px 14px rgba(0,0,0,.12);
+      color: var(--btn-d); font-size: 16px;
+    }
+    .ba input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; margin: 0; }
+
+    /* ===== REVIEWS ===== */
+    .rev { background: var(--cream-2); padding: 4px 0 48px; }
+    .rev__meta {
+      text-align: center;
+      margin: -12px 0 18px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .rev__meta a { color: var(--ink); border-bottom: 1px solid rgba(92,74,68,.2); }
+    .rev__shell { position: relative; padding: 0 44px; }
+    .rev__stage {
+      overflow: hidden;
+      touch-action: pan-y;
+      transition: height .45s cubic-bezier(.16, 1, .3, 1);
+    }
+    .rev__track {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      transition: transform .6s cubic-bezier(.16, 1, .3, 1);
+      will-change: transform;
+    }
+    .rev-card {
+      flex: 0 0 calc((100% - 24px) / 3);
+      min-width: 0;
+      padding: 16px 16px 14px;
+      display: flex;
+      flex-direction: column;
+      background: var(--paper);
+      border-radius: 18px;
+      box-shadow: 0 10px 24px rgba(92,78,69,.06);
+    }
+    .rev-card__who {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .rev-card .ava {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #ead9d0;
+      flex-shrink: 0;
+    }
+    .who { font-size: 13.5px; font-weight: 500; line-height: 1.2; }
+    .stars { color: var(--btn-d); font-size: 11px; letter-spacing: 1px; margin-top: 2px; }
+    .rev-card q {
+      quotes: none;
+      font-size: 13.5px;
+      line-height: 1.45;
+      color: var(--muted);
+      margin: 0;
+    }
+    .rev-card__date {
+      margin-top: auto;
+      padding-top: 10px;
+      font-size: 11.5px;
+      color: #a8948c;
+    }
+    .rev__btn {
+      position: absolute;
+      top: 50%;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #fff7f2;
+      color: var(--ink);
+      box-shadow: 0 8px 18px rgba(92,78,69,.1);
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+      transform: translateY(-50%);
+      z-index: 2;
+    }
+    .rev__btn:hover { background: #ead9d0; }
+    .rev__btn--prev { left: 0; }
+    .rev__btn--next { right: 0; }
+    .rev__count {
+      text-align: center;
+      margin-top: 14px;
+      font-size: 12px;
+      letter-spacing: .14em;
+      color: var(--muted);
+    }
+    @media (max-width: 1099px) {
+      .rev-card { flex-basis: calc((100% - 12px) / 2); }
+    }
+
+    /* ===== PRICE LIST (inside cards) ===== */
+    .plist-block { display: none; }
+    .plist-block.show { display: block; }
+    .plist-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 0 0 6px;
+    }
+    .plist-block h3 {
+      font-size: 28px;
+      font-weight: 500;
+      margin: 0;
+    }
+    .plist-note {
+      font-size: 12px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .plist {
+      list-style: none;
+      margin: 8px 0 12px;
+      max-width: none;
+    }
+    .plist-duo .plist,
+    .plist-wide .plist { max-width: none; }
+    .plist li {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(92,74,68,.10);
+    }
+    .plist li::after {
+      content: "";
+      order: 2;
+      flex: 1;
+      min-width: 24px;
+      height: 0;
+      border-bottom: 1px dotted rgba(196,160,144,.7);
+      transform: scaleX(0);
+      transform-origin: left;
+      align-self: center;
+      margin-bottom: 6px;
+    }
+    .plist-block.show li::after {
+      transform: scaleX(1);
+      transition: transform .8s cubic-bezier(.22,1,.36,1);
+    }
+    .plist-block.show li:nth-child(2)::after { transition-delay: .05s; }
+    .plist-block.show li:nth-child(3)::after { transition-delay: .1s; }
+    .plist-block.show li:nth-child(4)::after { transition-delay: .15s; }
+    .plist li:last-child { border-bottom: 0; }
+    .plist .nm {
+      font-size: 15px;
+      min-width: 0;
+      order: 1;
+    }
+    .plist .nm i {
+      font-style: normal;
+      color: var(--muted);
+      font-size: 12.5px;
+      margin-left: 8px;
+    }
+    .plist .nm small {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 2px;
+    }
+    .plist .sum {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 22px;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      text-align: right;
+      min-width: 7.2ch;
+      order: 3;
+      clip-path: inset(0 0 0 100%);
+    }
+    .plist-block.show .sum {
+      clip-path: inset(0);
+      transition: clip-path .7s cubic-bezier(.22,1,.36,1) .15s;
+    }
+    .plist-duo {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px 48px;
+      margin-top: 4px;
+    }
+    .plist-duo h4 {
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 10px 0 0;
+    }
+    .plist-duo .plist-col + .plist-col {
+      border-left: 1px solid var(--line);
+      padding-left: 48px;
+    }
+    @media (min-width: 900px) {
+      .plist-wide .plist {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        column-gap: 48px;
+      }
+      .plist-wide .plist li:nth-last-child(2):nth-child(odd) { border-bottom: 0; }
+    }
+
+    /* ===== FOOTER ===== */
+    .foot { background: var(--cream); padding: 8px 0 0; }
+    .foot__grid {
+      display: grid;
+      grid-template-columns: 1.1fr .75fr 1fr;
+      gap: 28px;
+      align-items: center;
+      padding-bottom: 28px;
+    }
+    .foot h2 {
+      font-size: 32px;
+      font-weight: 500;
+      line-height: 1.18;
+      margin-bottom: 8px;
+    }
+    .foot h2 + p { color: var(--muted); font-size: 14px; margin-bottom: 20px; }
+    .info { display: grid; gap: 12px; font-size: 14px; }
+    .info span { display: block; font-size: 12px; color: var(--muted); }
+    .soc { display: flex; gap: 8px; margin-top: 6px; }
+    .soc a {
+      width: 34px; height: 34px; border-radius: 50%;
+      background: rgba(255,247,242,.75);
+      display: grid; place-items: center;
+    }
+    .still-wrap {
+      position: relative;
+      border-radius: 22px;
+      overflow: hidden;
+      min-height: 180px;
+    }
+    .still {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      display: block;
+    }
+    .still-wrap::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(90deg,
+        var(--cream) 0%,
+        rgba(243,230,223,.88) 18%,
+        rgba(243,230,223,.35) 42%,
+        transparent 68%
+      );
+    }
+    .bar {
+      border-top: 1px solid var(--line);
+      padding: 16px 0 20px;
+    }
+    .bar__row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .bar .menu { font-size: 12.5px; gap: 18px; }
+    .script {
+      font-family: "Great Vibes", cursive;
+      font-size: 28px;
+      color: #c4a090;
+      clip-path: inset(0 100% 0 0);
+    }
+    .script.is-in {
+      clip-path: inset(0);
+      transition: clip-path 1.5s cubic-bezier(.22,1,.36,1);
+    }
+    .wave svg path {
+      transform-origin: center;
+      animation: waveSoft 8s ease-in-out infinite alternate;
+    }
+    @keyframes waveSoft {
+      from { d: path("M0 42c240 38 420-28 720 0 300 28 480 10 720-8v46H0z"); }
+      to { d: path("M0 50c240 18 420 8 720-6 300-14 480 18 720 6v46H0z"); }
+    }
+
+    @media (min-width: 960px) {
+      .menu, .book-mini { display: flex; }
+      .burger { display: none; }
+    }
+    @media (max-width: 1100px) {
+      .svc { grid-template-columns: repeat(3, 1fr); }
+      .foot__grid { grid-template-columns: 1fr 1fr; }
+      .still-wrap { grid-column: 1 / -1; }
+      .duo { grid-template-columns: 1.2fr 1fr; }
+      .hero__shot { width: 70%; object-position: 32% 12%; }
+    }
+    @media (max-width: 959px) {
+      .hero__shot { width: 100%; object-position: 58% 16%; }
+      .hero__copy { padding: 96px 0 48px; }
+      .hero__orchids { display: none; }
+      .svc { grid-template-columns: 1fr 1fr; }
+      .svc .svc-card:nth-child(5) { grid-column: 1 / -1; }
+      .foot__grid { grid-template-columns: 1fr; }
+      .still-wrap::after {
+        background: linear-gradient(180deg,
+          var(--cream) 0%,
+          rgba(243,230,223,.55) 22%,
+          transparent 55%
+        );
+      }
+      .duo { grid-template-columns: 1fr; }
+      .about-card { min-height: 240px; }
+      .about-card__copy { width: 58%; padding: 24px; }
+      .trust { flex-wrap: wrap; }
+    }
+    @media (max-width: 759px) {
+      html, body { overflow-x: clip; }
+      body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
+      .wrap { width: min(calc(100% - 32px), var(--max)); }
+      .top { padding: calc(10px + env(safe-area-inset-top)) 0 8px; }
+      .brand img { width: 34px; height: 34px; }
+      .brand b { font-size: 16px; }
+      .brand small { font-size: 7px; letter-spacing: .18em; }
+      .brand__line { height: 22px; }
+      .burger { width: 38px; height: 38px; }
+
+      .hero {
+        min-height: 0;
+        isolation: isolate;
+      }
+      .hero__shot {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        min-height: 0;
+        object-fit: cover;
+        object-position: 58% 18%;
+        -webkit-mask-image: none;
+        mask-image: none;
+        animation: none;
+      }
+      .hero__veil {
+        background:
+          linear-gradient(180deg,
+            rgba(243,230,223,.55) 0%,
+            rgba(243,230,223,.18) 28%,
+            rgba(243,230,223,.55) 58%,
+            var(--cream) 100%
+          );
+      }
+      .hero .wrap {
+        display: block;
+        min-height: 0;
+      }
+      .hero__copy {
+        padding: calc(78px + env(safe-area-inset-top)) 0 28px;
+        max-width: none;
+      }
+      .hero h1 {
+        font-size: clamp(28px, 8.4vw, 34px);
+        line-height: 1.08;
+        margin-bottom: 10px;
+      }
+      .petals { display: none; }
+      .hero__lead {
+        max-width: 34ch;
+        font-size: 13px;
+        margin-bottom: 14px;
+        line-height: 1.45;
+      }
+      .hero .btn {
+        padding: 10px 16px;
+        font-size: 13px;
+      }
+      .trust {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+        margin-top: 18px;
+      }
+      .trust div {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+        max-width: none;
+        font-size: 10.5px;
+        line-height: 1.25;
+      }
+      .ico { width: 30px; height: 30px; }
+      .ico svg { width: 13px; height: 13px; }
+      .wave { height: 36px; }
+
+      .block { padding: 6px 0 22px; }
+      .h2 {
+        font-size: 24px;
+        gap: 8px;
+        margin-bottom: 14px;
+        white-space: normal;
+      }
+      .h2::before, .h2::after { width: 18px; }
+
+      .svc {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        width: auto;
+        margin: 0;
+        padding: 0;
+        overflow: visible;
+        scroll-snap-type: none;
+      }
+      .svc-lead { font-size: 12.5px; margin: -6px 0 14px; }
+      .svc-card {
+        flex: none;
+        max-width: none;
+        border-radius: 16px;
+        box-shadow: 0 8px 22px rgba(92,78,69,.07);
+      }
+      .svc .svc-card:nth-child(5) {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: 1.05fr 1fr;
+        align-items: stretch;
+      }
+      .svc .svc-panel { grid-column: 1 / -1; }
+      .svc .svc-card:nth-child(5) img {
+        aspect-ratio: auto;
+        height: 100%;
+        min-height: 112px;
+      }
+      .svc .svc-card:nth-child(5) .svc__meta {
+        align-items: center;
+        padding: 14px 14px 14px 4px;
+      }
+      .svc-extra { grid-template-columns: 1fr; gap: 8px; }
+      .svc-extra .svc-card { padding: 13px 12px 13px 14px; }
+      .svc-extra h3 { font-size: 16px; }
+      .svc-panel__sheet { padding: 16px 14px 14px; border-radius: 18px; }
+      .svc-panel__sheet::before { width: 12px; height: 12px; top: -6px; }
+      .svc img {
+        aspect-ratio: 1 / 1;
+        object-fit: cover;
+        object-position: 50% 16%;
+        clip-path: none;
+        transform: none;
+        filter: none;
+        transition: transform .45s cubic-bezier(.22,1,.36,1);
+      }
+      .svc img.svc-lips { object-position: 58% 40%; }
+      .svc img.svc-head { object-position: 58% 14%; }
+      .svc img.svc-bio { object-position: 80% 46%; }
+      .svc img.svc-botox { object-position: 32% 20%; }
+      .svc img.svc-face { object-position: 40% 12%; }
+      .svc.is-in img {
+        clip-path: none;
+        transform: none;
+        filter: none;
+      }
+      .svc__meta { padding: 9px 10px 11px; }
+      .svc h3 { font-size: 14px; }
+      .svc p { font-size: 11.5px; margin-top: 2px; }
+      .go { width: 26px; height: 26px; font-size: 12px; }
+
+      .plist-block h3 { font-size: 20px; }
+      .plist-note { font-size: 10px; letter-spacing: .1em; }
+      .plist-duo { grid-template-columns: 1fr; gap: 0; }
+      .plist-duo .plist-col + .plist-col { border-left: 0; padding-left: 0; }
+      .plist li { padding: 9px 0; gap: 8px; }
+      .plist .nm { font-size: 13.5px; }
+      .plist .nm i { font-size: 11px; margin-left: 5px; }
+      .plist .nm small { font-size: 11px; }
+      .plist .sum { font-size: 17px; min-width: 6.4ch; }
+      .plist { max-width: none; margin: 4px 0 8px; }
+
+      .about { padding: 2px 0 22px; }
+      .duo { gap: 10px; }
+      .about-card {
+        flex-direction: column;
+        align-items: stretch;
+        min-height: 0;
+        border-radius: 20px;
+      }
+      .about-card__bg {
+        position: relative;
+        width: 100%;
+        height: 200px;
+        opacity: 1;
+        object-fit: cover;
+        object-position: 52% 10%;
+        -webkit-mask-image: none;
+        mask-image: none;
+      }
+      .about-card__copy {
+        width: 100%;
+        padding: 14px 16px 18px;
+      }
+      .about-card h2 { font-size: 22px; margin-bottom: 8px; }
+      .about-card p { font-size: 13px; margin-bottom: 12px; line-height: 1.5; }
+      .res-card { padding: 14px 14px 14px; border-radius: 20px; }
+      .res-card h2 { font-size: 22px; }
+      .res-sub { margin: 2px 0 10px; font-size: 12px; }
+      .ba { min-height: 170px; border-radius: 14px; }
+
+      .rev { padding: 2px 0 22px; }
+      .rev__shell { padding: 0; }
+      .rev__meta { margin: -6px 0 12px; font-size: 12px; }
+      .rev__track { gap: 8px; }
+      .rev-card {
+        flex-basis: calc((100% - 8px) / 2);
+        padding: 12px 12px 10px;
+        border-radius: 16px;
+      }
+      .rev-card .ava { width: 34px; height: 34px; }
+      .rev-card__who { gap: 8px; margin-bottom: 8px; }
+      .who { font-size: 12px; }
+      .stars { font-size: 10px; }
+      .rev-card q { font-size: 12px; line-height: 1.4; }
+      .rev-card__date { font-size: 10.5px; padding-top: 8px; }
+      .rev__btn {
+        top: auto;
+        bottom: -42px;
+        width: 34px;
+        height: 34px;
+        transform: none;
+      }
+      .rev__btn--prev { left: 0; }
+      .rev__btn--next { right: 0; }
+      .rev__count { margin-top: 52px; }
+
+      .foot__grid { gap: 16px; padding: 18px 0 14px; }
+      .foot h2 { font-size: 24px; margin-bottom: 6px; }
+      .foot h2 + p { font-size: 13px; margin-bottom: 12px; }
+      .still-wrap {
+        order: 2;
+        min-height: 120px;
+        border-radius: 16px;
+      }
+      .still { aspect-ratio: 16 / 9; }
+      .info { order: 3; gap: 12px; font-size: 13px; }
+      .bar { padding: 12px 0 calc(10px + env(safe-area-inset-bottom)); }
+      .bar .menu { display: none; }
+      .bar__row { justify-content: space-between; }
+      .bar .brand img { width: 30px; height: 30px; }
+      .bar .brand b { font-size: 15px; }
+      .script { font-size: 20px; }
+
+      .drawer {
+        padding: calc(72px + env(safe-area-inset-top)) 22px 28px;
+      }
+      .drawer nav a { font-size: 26px; padding: 10px 0; }
+
+      .mbar {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: fixed;
+        left: 14px;
+        right: 14px;
+        bottom: calc(10px + env(safe-area-inset-bottom));
+        z-index: 40;
+        height: 44px;
+        border-radius: 999px;
+        background: var(--btn);
+        color: #fff;
+        font-size: 14px;
+        box-shadow: 0 10px 24px rgba(92,78,69,.2);
+      }
+      body:has(.drawer.open) .mbar { opacity: 0; pointer-events: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top__row">
+      <a class="brand" href="#top" aria-label="Dr. Ruslanovna Beauty Studio">
+        <img src="assets/logo-face-icon.png" alt="" width="96" height="96">
+        <span class="brand__line" aria-hidden="true"></span>
+        <span>
+          <b>Dr. Ruslanovna</b>
+          <small>Beauty Studio</small>
+        </span>
+      </a>
+      <nav class="menu">
+        <a href="#services">Услуги</a>
+        <a href="#about">О косметологе</a>
+        <a href="#reviews">Отзывы</a>
+        <a href="#services">Цены</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+      <a class="book-mini" href="https://instagram.com/_dr.ruslanovna_?utm_medium=copy_link" target="_blank" rel="noopener noreferrer">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>
+        Записаться
+      </a>
+      <button class="burger" id="burger" aria-label="Меню" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="drawer" id="drawer">
+    <nav>
+      <a href="#services">Услуги</a>
+      <a href="#about">О косметологе</a>
+      <a href="#reviews">Отзывы</a>
+          <a href="#services">Цены</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <a class="btn" href="https://instagram.com/_dr.ruslanovna_?utm_medium=copy_link" target="_blank" rel="noopener noreferrer">Записаться в Direct →</a>
+  </div>
+
+  <main id="top">
+    <section class="hero">
+      <img class="hero__shot" src="img/hero.jpg" alt="Уход за лицом">
+      <div class="hero__veil"></div>
+      <img class="hero__orchids" src="img/orchids.jpg" alt="">
+      <div class="petals" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="wrap">
+        <div class="hero__copy">
+          <h1 class="serif">
+            <span class="clip"><span>Красота</span></span>
+            <span class="clip"><span>начинается</span></span>
+            <span class="clip"><span>с <i>заботы о себе</i> ♡</span></span>
+          </h1>
+          <p class="hero__lead">Профессиональный уход за кожей, индивидуальный подход и естественная красота</p>
+          <a class="btn" href="https://instagram.com/_dr.ruslanovna_?utm_medium=copy_link" target="_blank" rel="noopener noreferrer">Записаться на процедуру →</a>
+          <div class="trust">
+            <div>
+              <span class="ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l2.5 1.5"/></svg></span>
+              Современные методики
+            </div>
+            <div>
+              <span class="ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3l1.6 4.8H18l-3.8 2.9 1.5 4.8L12 13.4 8.3 15.5l1.5-4.8L6 7.8h4.4z"/></svg></span>
+              Премиальная косметика
+            </div>
+            <div>
+              <span class="ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 20s-7-4.2-7-10a4.5 4.5 0 018-2 4.5 4.5 0 018 2c0 5.8-7 10-7 10z"/></svg></span>
+              Безопасность и комфорт
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="wave" aria-hidden="true">
+        <svg viewBox="0 0 1440 80" preserveAspectRatio="none">
+          <path fill="#f5e9e3" d="M0 42c240 38 420-28 720 0 300 28 480 10 720-8v46H0z"/>
+        </svg>
+      </div>
+    </section>
+
+    <section class="block" id="services">
+      <div class="wrap">
+        <h2 class="h2 serif" data-in>Услуги</h2>
+        <p class="svc-lead">Нажмите на карточку — цены выедут прямо из неё</p>
+        <div class="svc" data-in>
+          <button class="svc-card" type="button" data-price="lips" aria-expanded="false">
+            <img class="svc-lips" src="assets/tender-lips.jpg?v=20" alt="Увеличение губ">
+            <div class="svc__meta">
+              <div><h3 class="serif">Увеличение губ</h3><p>от 13 000 ₽</p></div>
+              <span class="go">→</span>
+            </div>
+          </button>
+          <button class="svc-card" type="button" data-price="contour" aria-expanded="false">
+            <img class="svc-head" src="assets/tender-contour.jpg?v=20" alt="Контурная пластика">
+            <div class="svc__meta">
+              <div><h3 class="serif">Контурная пластика</h3><p>от 13 000 ₽</p></div>
+              <span class="go">→</span>
+            </div>
+          </button>
+          <button class="svc-card" type="button" data-price="bio" aria-expanded="false">
+            <img class="svc-bio" src="assets/tender-bio.jpg?v=20" alt="Биоревитализация">
+            <div class="svc__meta">
+              <div><h3 class="serif">Биоревитализация</h3><p>от 8 500 ₽</p></div>
+              <span class="go">→</span>
+            </div>
+          </button>
+          <button class="svc-card" type="button" data-price="botox" aria-expanded="false">
+            <img class="svc-botox" src="assets/tender-botox.jpg?v=20" alt="Ботокс">
+            <div class="svc__meta">
+              <div><h3 class="serif">Ботокс</h3><p>от 9 500 ₽</p></div>
+              <span class="go">→</span>
+            </div>
+          </button>
+          <button class="svc-card" type="button" data-price="fullface" aria-expanded="false">
+            <img class="svc-face" src="assets/tender-fullface.jpg?v=20" alt="Full face">
+            <div class="svc__meta">
+              <div><h3 class="serif">Full face</h3><p>от 45 000 ₽</p></div>
+              <span class="go">→</span>
+            </div>
+          </button>
+        </div>
+
+        <div class="svc-panel" id="svcPanel" aria-hidden="true">
+          <div class="svc-panel__clip">
+            <div class="svc-panel__sheet">
+              <div class="svc-panel__top">
+                <div class="plist-slot" id="plistSlot"></div>
+                <button class="svc-close" type="button" id="svcClose" aria-label="Закрыть цены">×</button>
+              </div>
+              <a class="btn" href="https://instagram.com/_dr.ruslanovna_?utm_medium=copy_link" target="_blank" rel="noopener noreferrer">Записаться →</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="svc-extra">
+          <button class="svc-card" type="button" data-price="lipolytic" aria-expanded="false">
+            <div><h3 class="serif">Липолитик</h3><p>от 6 500 ₽</p></div>
+            <span class="go">→</span>
+          </button>
+          <button class="svc-card" type="button" data-price="hair" aria-expanded="false">
+            <div><h3 class="serif">Мезотерапия волос</h3><p>от 5 500 ₽</p></div>
+            <span class="go">→</span>
+          </button>
+        </div>
+
+        <template id="tpl-lips">
+          <article class="plist-block show">
+            <div class="plist-head">
+              <h3 class="serif">Увеличение губ</h3>
+              <span class="plist-note">1 мл</span>
+            </div>
+            <ul class="plist">
+              <li><span class="nm">Elasty <i>Корея</i></span><span class="sum">13 000 ₽</span></li>
+              <li><span class="nm">Stylage <i>Франция</i></span><span class="sum">18 000 ₽</span></li>
+              <li><span class="nm">Neauvia Intense Lips <i>Италия</i></span><span class="sum">22 000 ₽</span></li>
+            </ul>
+          </article>
+        </template>
+
+        <template id="tpl-contour">
+          <article class="plist-block show">
+            <div class="plist-head">
+              <h3 class="serif">Контурная пластика</h3>
+              <span class="plist-note">1 мл</span>
+            </div>
+            <div class="plist-duo">
+              <div class="plist-col">
+                <h4>Корея</h4>
+                <ul class="plist">
+                  <li><span class="nm">Скулы</span><span class="sum">14 000 ₽</span></li>
+                  <li><span class="nm">Подбородок</span><span class="sum">14 000 ₽</span></li>
+                  <li><span class="nm">Углы</span><span class="sum">14 000 ₽</span></li>
+                  <li><span class="nm">Носогубные складки</span><span class="sum">13 000 ₽</span></li>
+                </ul>
+              </div>
+              <div class="plist-col">
+                <h4>Франция</h4>
+                <ul class="plist">
+                  <li><span class="nm">Скулы</span><span class="sum">20 000 ₽</span></li>
+                  <li><span class="nm">Подбородок</span><span class="sum">20 000 ₽</span></li>
+                  <li><span class="nm">Углы</span><span class="sum">20 000 ₽</span></li>
+                </ul>
+                <h4>Носослезная борозда</h4>
+                <ul class="plist">
+                  <li><span class="nm">Швейцария</span><span class="sum">22 000 ₽</span></li>
+                </ul>
+              </div>
+            </div>
+          </article>
+        </template>
+
+        <template id="tpl-fullface">
+          <article class="plist-block show">
+            <div class="plist-head">
+              <h3 class="serif">Full face под ключ</h3>
+            </div>
+            <ul class="plist">
+              <li><span class="nm">Корея</span><span class="sum">от 45 000 ₽</span></li>
+              <li><span class="nm">Франция</span><span class="sum">от 85 000 ₽</span></li>
+            </ul>
+          </article>
+        </template>
+
+        <template id="tpl-botox">
+          <article class="plist-block show">
+            <div class="plist-head">
+              <h3 class="serif">Ботокс</h3>
+            </div>
+            <ul class="plist">
+              <li><span class="nm">Россия<small>лоб, межбровка</small></span><span class="sum">15 000 ₽</span></li>
+              <li><span class="nm">Россия<small>лоб, межбровка, глаза</small></span><span class="sum">16 500 ₽</span></li>
+              <li><span class="nm">Корея<small>лоб, межбровка</small></span><span class="sum">9 500 ₽</span></li>
+              <li><span class="nm">Корея<small>лоб, межбровка, глаза</small></span><span class="sum">12 500 ₽</span></li>
+              <li><span class="nm">Ботокс full face</span><span class="sum">20 000 ₽</span></li>
+            </ul>
+          </article>
+        </template>
+
+        <template id="tpl-lipolytic">
+          <article class="plist-block show">
+            <div class="plist-head">
+              <h3 class="serif">Липолитик</h3>
+            </div>
+            <ul class="plist">
+              <li><span class="nm">Light Fit <i>Корея</i></span><span class="sum">6 500 ₽</span></li>
+              <li><span class="nm">Phyto Slim <i>Россия</i></span><span class="sum">6 500 ₽</span></li>
+              <li><span class="nm">Пептидный коктейль</span><span class="sum">15 000 ₽</span></li>
+            </ul>
+          </article>
+        </template>
+
+        <template id="tpl-bio">
+          <article class="plist-block plist-wide show">
+            <div class="plist-head">
+              <h3 class="serif">Биоревитализация</h3>
+            </div>
+            <ul class="plist">
+              <li><span class="nm">Filorga NCTF 135 HA</span><span class="sum">13 000 ₽</span></li>
+              <li><span class="nm">Microcollost</span><span class="sum">23 000 ₽</span></li>
+              <li><span class="nm">MESO-WHARTON P199</span><span class="sum">15 000 ₽</span></li>
+              <li><span class="nm">Meso-Xanthin F199</span><span class="sum">15 000 ₽</span></li>
+              <li><span class="nm">Nithya Stimulate</span><span class="sum">10 000 ₽</span></li>
+              <li><span class="nm">Nucleospire DNA</span><span class="sum">8 500 ₽</span></li>
+              <li><span class="nm">Bellarti</span><span class="sum">11 000 – 18 000 ₽</span></li>
+              <li><span class="nm">Novacutan</span><span class="sum">15 000 ₽</span></li>
+              <li><span class="nm">Другие препараты</span><span class="sum">по запросу</span></li>
+            </ul>
+          </article>
+        </template>
+
+        <template id="tpl-hair">
+          <article class="plist-block show">
+            <div class="plist-head">
+              <h3 class="serif">Мезотерапия волос</h3>
+            </div>
+            <ul class="plist">
+              <li><span class="nm">Россия</span><span class="sum">5 500 ₽</span></li>
+              <li><span class="nm">Италия</span><span class="sum">10 000 ₽</span></li>
+            </ul>
+          </article>
+        </template>
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <div class="wrap duo">
+        <article class="about-card">
+          <img class="about-card__bg" src="assets/tender-portrait.jpg?v=20" alt="">
+          <div class="about-card__copy">
+            <h2 class="serif">О косметологе</h2>
+            <p>Я — врач-косметолог с медицинским образованием и опытом работы более 7 лет. Моя цель — подчеркнуть вашу естественную красоту и сохранить молодость кожи.</p>
+            <a class="btn" href="#reviews">Узнать больше →</a>
+          </div>
+        </article>
+        <aside class="res-card">
+          <h2 class="serif">Результаты</h2>
+          <p class="res-sub">До и после процедур</p>
+          <div class="ba" id="ba">
+            <img src="img/skin-before.jpg" alt="До">
+            <div class="ba__cut" id="cut"><img src="img/skin-after.jpg" alt="После" id="after"></div>
+            <div class="ba__bar" id="bar"></div>
+            <div class="ba__knob" id="knob">→</div>
+            <input type="range" min="0" max="100" value="50" aria-label="До и после">
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="rev" id="reviews" data-in>
+      <div class="wrap">
+        <h2 class="h2 serif" data-in>Отзывы клиентов</h2>
+        <p class="rev__meta">20 отзывов на <a href="https://yandex.ru/maps/org/dr_ruslanovna/235793963994/reviews/" target="_blank" rel="noopener noreferrer">Яндекс Картах</a></p>
+        <div class="rev__shell">
+          <button class="rev__btn rev__btn--prev" type="button" id="revPrev" aria-label="Предыдущие отзывы">←</button>
+          <div class="rev__stage" id="revStage" aria-roledescription="карусель" aria-label="Отзывы клиентов">
+            <div class="rev__track" id="revTrack">
+              <article class="rev-card">
+                <div class="rev-card__who">
+                  <img class="ava" src="img/reviews/01.jpg" alt="" width="44" height="44">
+                  <div>
+                    <div class="who">Elena773</div>
+                    <div class="stars" aria-label="5 из 5">★★★★★</div>
+                  </div>
+                </div>
+                <q>Ника, косметолог от Бога🥰🌞 Она большой профессионал своего дела! 🌺🌺🌺 Я была у нее на процедуре фулфейс и осталась ооочень довольна!!! Она видит в каждом клиенте свою красоту, раскрывает её и преображает!!! 🌞❤️ Я ей очень благодарна!!!❤️🤗🌹🌹🌹🌹🌹</q>
+                <div class="rev-card__date">15 сентября 2025</div>
+              </article>
+              <article class="rev-card">
+                <div class="rev-card__who">
+                  <img class="ava" src="img/reviews/02.jpg" alt="" width="44" height="44">
+                  <div>
+                    <div class="who">Ульяна М.</div>
+                    <div class="stars" aria-label="5 из 5">★★★★★</div>
+                  </div>
+                </div>
+                <q>Человек с золотыми руками и профессиональным подходом . Только она смогла исправить асимметрию от прошлого косметолога , и дальше поддерживать красоту визуала . Я еще не видела человека , что бы так вкладывался в свою работу как душевно так и физически как она . Прекрасный салон с моим любимым и шикарным профессионалом )</q>
+                <div class="rev-card__date">17 апреля 2024</div>
+              </article>
+              <article class="rev-card">
+                <div class="rev-card__who">
+                  <img class="ava" src="img/reviews/03.jpg" alt="" width="44" height="44">
+                  <div>
+                    <div class="who">Людмила</div>
+                    <div class="stars" aria-label="5 из 5">★★★★★</div>
+                  </div>
+                </div>
+                <q>Самый лучший косметолог❤️ Уже год хожу к Нике и всегда довольна результатом Очень приятная девушка,всегда встречает с улыбкой и зарядает позитивом Всем советую этого косметолога,не пожалете если придете к ней😍</q>
+                <div class="rev-card__date">17 апреля 2024</div>
+              </article>
+              <article class="rev-card">
+                <div class="rev-card__who">
+                  <img class="ava" src="img/reviews/04.jpg" alt="" width="44" height="44">
+                  <div>
+                    <div class="who">Александра А</div>
+                    <div class="stars" aria-label="5 из 5">★★★★★</div>
+                  </div>
+                </div>
+                <q>Грамотный косметолог, все расскажет, посоветует и что не мало важно отговорит! Делала и Ники губки, ботокс, сейчас курс био) Советую!</q>
+                <div class="rev-card__date">14 мая 2024</div>
+              </article>
+              <article class="rev-card">
+                <div class="rev-card__who">
+                  <img class="ava" src="img/reviews/05.jpg" alt="" width="44" height="44">
+                  <div>
+                    <div class="who">Маргарита</div>
+                    <div class="stars" aria-label="5 из 5">★★★★★</div>
+                  </div>
+                </div>
+                <q>Косметолог очень ответственно подходит к своей работе,внимательная,всегда учитывает пожелания клиенток. Не навязывает лишних процедур😍</q>
+                <div class="rev-card__date">14 мая 2024</div>
+              </article>
+              <article class="rev-card">
+                <div class="rev-card__who">
+                  <img class="ava" src="img/reviews/06.jpg" alt="" width="44" height="44">
+                  <div>
+                    <div class="who">Carina Lessova</div>
+                    <div class="stars" aria-label="5 из 5">★★★★★</div>
+                  </div>
+                </div>
+                <q>Чудесный специалист , принимает в очень красивом салоне ! Ручки золотые , я счастлива , что нашла такого специалиста❤️❤️🥰🥰🥰</q>
+                <div class="rev-card__date">21 апреля 2024</div>
+              </article>
+              <article class="rev-card">
+                <div class="rev-card__who">
+                  <img class="ava" src="img/reviews/07.jpg" alt="" width="44" height="44">
+                  <div>
+                    <div class="who">Бобкова Светлана</div>
+                    <div class="stars" aria-label="5 из 5">★★★★★</div>
+                  </div>
+                </div>
+                <q>Делала губы, очень красиво , рекомендовала знакомым , никто не разочарован в докторе! Комфортное общение и замечательный специалист.</q>
+                <div class="rev-card__date">14 мая 2024</div>
+              </article>
+              <article class="rev-card">
+                <div class="rev-card__who">
+                  <img class="ava" src="img/reviews/08.jpg" alt="" width="44" height="44">
+                  <div>
+                    <div class="who">Sveta</div>
+                    <div class="stars" aria-label="5 из 5">★★★★★</div>
+                  </div>
+                </div>
+                <q>Лучше место на Арбате ❤️ Всем советую !! Дизайн вообще пушка , получаются очень красивые фотографии- на заметку Так же делаю губки у моего любимого мастера Ника ❤️✨ на протяжение долгих лет За это время я уходила от нее всегда с идеальным результатом! И без единого Синяка ! От всего сердца советую</q>
+                <div class="rev-card__date">17 апреля 2024</div>
+              </article>
+              <article class="rev-card">
+                <div class="rev-card__who">
+                  <img class="ava" src="img/reviews/09.jpg" alt="" width="44" height="44">
+                  <div>
+                    <div class="who">Амина К</div>
+                    <div class="stars" aria-label="5 из 5">★★★★★</div>
+                  </div>
+                </div>
+                <q>Очень хороший косметолог,хожу только к ней ,все делает очень красиво и аккуратно😍👍</q>
+                <div class="rev-card__date">17 апреля 2024</div>
+              </article>
+              <article class="rev-card">
+                <div class="rev-card__who">
+                  <img class="ava" src="img/reviews/10.jpg" alt="" width="44" height="44">
+                  <div>
+                    <div class="who">Василиса Геннадьевна</div>
+                    <div class="stars" aria-label="5 из 5">★★★★★</div>
+                  </div>
+                </div>
+                <q>Очень хороший специалист , всё круто объяснила , и сделали нереальную красоту !❤️</q>
+                <div class="rev-card__date">17 апреля 2024</div>
+              </article>
+              <article class="rev-card">
+                <div class="rev-card__who">
+                  <img class="ava" src="img/reviews/11.jpg" alt="" width="44" height="44">
+                  <div>
+                    <div class="who">Справедливо Справедлив</div>
+                    <div class="stars" aria-label="5 из 5">★★★★★</div>
+                  </div>
+                </div>
+                <q>Ника,дорогая спасибо огромное!Я очень довольна!Губы пушка🥰😘😍отек спал как только доехала домой🫶🏼я твоя на веки!Продолжай в том же духе,ты умничка!!!!😝🥰🫶🏼</q>
+                <div class="rev-card__date">23 апреля 2024</div>
+              </article>
+              <article class="rev-card">
+                <div class="rev-card__who">
+                  <img class="ava" src="img/reviews/12.jpg" alt="" width="44" height="44">
+                  <div>
+                    <div class="who">Наташа С.</div>
+                    <div class="stars" aria-label="5 из 5">★★★★★</div>
+                  </div>
+                </div>
+                <q>Вообще не больно ! Я так счастлива ! И даже нет синяков ! Золотые руки ! Спасибо ! Советую 🔥</q>
+                <div class="rev-card__date">19 июня 2024</div>
+              </article>
+              <article class="rev-card">
+                <div class="rev-card__who">
+                  <img class="ava" src="img/reviews/13.jpg" alt="" width="44" height="44">
+                  <div>
+                    <div class="who">лейла</div>
+                    <div class="stars" aria-label="5 из 5">★★★★★</div>
+                  </div>
+                </div>
+                <q>Лучшая ! Теперь только к ней ! Если хотите аккуратно все , и что бы не втюхали , а посоветовали то что надо , то Вам именно к ней 🫶🫶🔥</q>
+                <div class="rev-card__date">20 апреля 2024</div>
+              </article>
+              <article class="rev-card">
+                <div class="rev-card__who">
+                  <img class="ava" src="img/reviews/14.jpg" alt="" width="44" height="44">
+                  <div>
+                    <div class="who">Минат Садулаева</div>
+                    <div class="stars" aria-label="5 из 5">★★★★★</div>
+                  </div>
+                </div>
+                <q>Спасибо за красоту !! Очень легкая рука ! Обязательно ещё приеду ❤️</q>
+                <div class="rev-card__date">2 мая 2024</div>
+              </article>
+              <article class="rev-card">
+                <div class="rev-card__who">
+                  <img class="ava" src="img/reviews/15.jpg" alt="" width="44" height="44">
+                  <div>
+                    <div class="who">Елена Онопченко</div>
+                    <div class="stars" aria-label="5 из 5">★★★★★</div>
+                  </div>
+                </div>
+                <q>Очень отзывчивая и замечательная, как человек, как и специалист😘😘😘</q>
+                <div class="rev-card__date">15 мая 2024</div>
+              </article>
+              <article class="rev-card">
+                <div class="rev-card__who">
+                  <img class="ava" src="img/reviews/16.jpg" alt="" width="44" height="44">
+                  <div>
+                    <div class="who">элина т.</div>
+                    <div class="stars" aria-label="5 из 5">★★★★★</div>
+                  </div>
+                </div>
+                <q>Чудесная доктор !! Теперь только к ней !!♥️♥️</q>
+                <div class="rev-card__date">10 мая 2024</div>
+              </article>
+              <article class="rev-card">
+                <div class="rev-card__who">
+                  <img class="ava" src="img/reviews/17.jpg" alt="" width="44" height="44">
+                  <div>
+                    <div class="who">Диана хныкина</div>
+                    <div class="stars" aria-label="5 из 5">★★★★★</div>
+                  </div>
+                </div>
+                <q>Лучшая в своем деле ! Спасибо ! Теперь я только к Вам ❤️🙏🏻</q>
+                <div class="rev-card__date">17 апреля 2024</div>
+              </article>
+              <article class="rev-card">
+                <div class="rev-card__who">
+                  <img class="ava" src="img/reviews/18.jpg" alt="" width="44" height="44">
+                  <div>
+                    <div class="who">заира к.</div>
+                    <div class="stars" aria-label="5 из 5">★★★★★</div>
+                  </div>
+                </div>
+                <q>Очень классная как человек , как и мастер !!🫶🏻🫶🏻🫶🏻🫶🏻</q>
+                <div class="rev-card__date">13 мая 2024</div>
+              </article>
+              <article class="rev-card">
+                <div class="rev-card__who">
+                  <img class="ava" src="img/reviews/19.jpg" alt="" width="44" height="44">
+                  <div>
+                    <div class="who">Хамзат Ямирзаев</div>
+                    <div class="stars" aria-label="5 из 5">★★★★★</div>
+                  </div>
+                </div>
+                <q>Лучшие в своем деле!</q>
+                <div class="rev-card__date">20 апреля 2024</div>
+              </article>
+              <article class="rev-card">
+                <div class="rev-card__who">
+                  <img class="ava" src="img/reviews/20.jpg" alt="" width="44" height="44">
+                  <div>
+                    <div class="who">Анастасия Гурзанова</div>
+                    <div class="stars" aria-label="5 из 5">★★★★★</div>
+                  </div>
+                </div>
+                <q>Хорошое место )</q>
+                <div class="rev-card__date">14 мая 2024</div>
+              </article>
+            </div>
+          </div>
+          <button class="rev__btn rev__btn--next" type="button" id="revNext" aria-label="Следующие отзывы">→</button>
+        </div>
+        <div class="rev__count" id="revCount">1–3 / 20</div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="foot" id="contacts">
+    <div class="wrap foot__grid">
+      <div>
+        <h2 class="serif">Запишитесь на процедуру</h2>
+        <p>и подарите своей коже красоту и здоровье</p>
+        <a class="btn" href="https://instagram.com/_dr.ruslanovna_?utm_medium=copy_link" target="_blank" rel="noopener noreferrer">Записаться в Direct</a>
+      </div>
+      <div class="info">
+        <div><span>Адрес</span><b>Москва, Арбат<br>Поварская, 10с1</b></div>
+        <div><span>Режим работы</span><b>Ежедневно 10:00 – 22:00</b></div>
+        <div class="soc">
+          <a href="https://instagram.com/_dr.ruslanovna_?utm_medium=copy_link" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.6" r=".8" fill="currentColor" stroke="none"/></svg></a>
+          <a href="https://yandex.ru/maps/org/dr_ruslanovna/235793963994/" target="_blank" rel="noopener noreferrer" aria-label="Карта"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-4.4-7-10a7 7 0 0114 0c0 5.6-7 10-7 10z"/><circle cx="12" cy="11" r="2.5"/></svg></a>
+        </div>
+      </div>
+      <div class="still-wrap">
+        <img class="still" src="img/spa.jpg" alt="">
+      </div>
+    </div>
+    <div class="bar">
+      <div class="wrap bar__row">
+        <a class="brand" href="#top" aria-label="Dr. Ruslanovna Beauty Studio">
+          <img src="assets/logo-face-icon.png" alt="" width="96" height="96">
+          <span class="brand__line" aria-hidden="true"></span>
+          <span>
+            <b>Dr. Ruslanovna</b>
+            <small>Beauty Studio</small>
+          </span>
+        </a>
+        <nav class="menu">
+          <a href="#services">Услуги</a>
+          <a href="#about">О косметологе</a>
+          <a href="#reviews">Отзывы</a>
+          <a href="#services">Цены</a>
+          <a href="#contacts">Контакты</a>
+        </nav>
+        <p class="script" data-in>Будь красивой ♡</p>
+      </div>
+    </div>
+  </footer>
+
+  <a class="mbar" href="https://instagram.com/_dr.ruslanovna_?utm_medium=copy_link" target="_blank" rel="noopener noreferrer">Записаться →</a>
+
+  <script>
+    const burger = document.getElementById('burger');
+    const drawer = document.getElementById('drawer');
+    function setMenu(open) {
+      drawer.classList.toggle('open', open);
+      burger.classList.toggle('is-open', open);
+      burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+      document.body.style.overflow = open ? 'hidden' : '';
+    }
+    burger.addEventListener('click', () => setMenu(!drawer.classList.contains('open')));
+    drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+
+    const motionOk = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reveal = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-in');
+        reveal.unobserve(entry.target);
+      });
+    }, { threshold: 0.18, rootMargin: '0px 0px -6% 0px' });
+    document.querySelectorAll('[data-in]').forEach((el) => {
+      if (!motionOk) el.classList.add('is-in');
+      else reveal.observe(el);
+    });
+
+    const ba = document.getElementById('ba');
+    const range = ba.querySelector('input');
+    const cut = document.getElementById('cut');
+    const after = document.getElementById('after');
+    const bar = document.getElementById('bar');
+    const knob = document.getElementById('knob');
+    function set(p) {
+      cut.style.width = p + '%';
+      bar.style.left = p + '%';
+      knob.style.left = p + '%';
+      after.style.width = ba.offsetWidth + 'px';
+    }
+    range.addEventListener('input', () => set(range.value));
+    addEventListener('resize', () => set(range.value));
+    set(50);
+
+    const svcPanel = document.getElementById('svcPanel');
+    const plistSlot = document.getElementById('plistSlot');
+    const cards = document.querySelectorAll('.svc-card');
+    let openPrice = null;
+    const svcGrid = document.querySelector('.svc');
+    const svcExtra = document.querySelector('.svc-extra');
+    const phoneMq = matchMedia('(max-width: 759px)');
+
+    let closeTimer = 0;
+    let openTimer = 0;
+    let animToken = 0;
+
+    function panelAnchor(card) {
+      if (card && svcExtra.contains(card)) return svcExtra;
+      if (card && phoneMq.matches && svcGrid.contains(card)) {
+        const gridCards = [...svcGrid.querySelectorAll('.svc-card')];
+        const idx = gridCards.indexOf(card);
+        return idx < 4 && idx % 2 === 0 ? gridCards[idx + 1] : card;
+      }
+      return svcGrid;
+    }
+
+    function placePanel(card) {
+      const anchor = panelAnchor(card);
+      if (anchor.nextElementSibling === svcPanel) return false;
+      anchor.after(svcPanel);
+      return true;
+    }
+
+    function restorePanel() {
+      if (svcGrid.nextElementSibling !== svcPanel) svcGrid.after(svcPanel);
+    }
+
+    function setOrigin(card) {
+      const sheet = svcPanel.querySelector('.svc-panel__sheet');
+      const c = card.getBoundingClientRect();
+      const p = svcPanel.getBoundingClientRect();
+      const x = ((c.left + c.width / 2) - p.left) / Math.max(p.width, 1) * 100;
+      sheet.style.setProperty('--ox', Math.min(92, Math.max(8, x)) + '%');
+    }
+
+    function markCards(card) {
+      cards.forEach((item) => {
+        const on = item === card;
+        item.classList.toggle('is-open', on);
+        item.setAttribute('aria-expanded', on ? 'true' : 'false');
+      });
+    }
+
+    function revealPanel(card) {
+      const moved = placePanel(card);
+      svcPanel.classList.remove('open', 'is-swap');
+      void svcPanel.offsetHeight;
+      const token = ++animToken;
+      const start = () => {
+        if (token !== animToken) return;
+        svcPanel.classList.add('open');
+        svcPanel.setAttribute('aria-hidden', 'false');
+        setOrigin(card);
+        const rect = svcPanel.getBoundingClientRect();
+        if (rect.bottom > innerHeight - 18 || rect.top < 64) {
+          svcPanel.scrollIntoView({ behavior: motionOk ? 'smooth' : 'auto', block: 'nearest' });
+        }
+      };
+      if (!motionOk) start();
+      else if (moved) requestAnimationFrame(() => requestAnimationFrame(start));
+      else requestAnimationFrame(start);
+    }
+
+    function closePrices() {
+      openPrice = null;
+      animToken += 1;
+      clearTimeout(closeTimer);
+      clearTimeout(openTimer);
+      svcPanel.classList.remove('open', 'is-swap');
+      svcPanel.setAttribute('aria-hidden', 'true');
+      closeTimer = setTimeout(restorePanel, motionOk ? 860 : 0);
+      markCards(null);
+    }
+
+    function openPrices(card) {
+      const key = card.dataset.price;
+      const tpl = document.getElementById('tpl-' + key);
+      if (!tpl) return;
+      if (openPrice === key) {
+        closePrices();
+        return;
+      }
+      const switching = Boolean(openPrice) && svcPanel.classList.contains('open');
+      const homeChanged = panelAnchor(card) !== svcPanel.previousElementSibling;
+      openPrice = key;
+      markCards(card);
+      clearTimeout(closeTimer);
+      clearTimeout(openTimer);
+      if (switching && homeChanged) {
+        animToken += 1;
+        svcPanel.classList.remove('open', 'is-swap');
+        svcPanel.setAttribute('aria-hidden', 'true');
+        openTimer = setTimeout(() => {
+          plistSlot.replaceChildren(tpl.content.cloneNode(true));
+          revealPanel(card);
+        }, motionOk ? 460 : 0);
+        return;
+      }
+      if (switching) {
+        plistSlot.replaceChildren(tpl.content.cloneNode(true));
+        svcPanel.classList.remove('is-swap');
+        void svcPanel.offsetHeight;
+        svcPanel.classList.add('is-swap');
+        setOrigin(card);
+        return;
+      }
+      plistSlot.replaceChildren(tpl.content.cloneNode(true));
+      revealPanel(card);
+    }
+
+    cards.forEach((card) => card.addEventListener('click', () => openPrices(card)));
+    document.getElementById('svcClose').addEventListener('click', closePrices);
+    addEventListener('keydown', (e) => { if (e.key === 'Escape') closePrices(); });
+    addEventListener('resize', () => {
+      const current = document.querySelector('.svc-card.is-open');
+      if (!current) return;
+      placePanel(current);
+      setOrigin(current);
+    });
+
+    const revStage = document.getElementById('revStage');
+    const revTrack = document.getElementById('revTrack');
+    const revSlides = [...revTrack.querySelectorAll('.rev-card')];
+    const revCount = document.getElementById('revCount');
+    let revIndex = 0;
+    let revTimer = 0;
+    let revStartX = 0;
+    let revDelta = 0;
+
+    function reviewsPerView() {
+      if (matchMedia('(max-width: 759px)').matches) return 2;
+      if (matchMedia('(max-width: 1099px)').matches) return 2;
+      return 3;
+    }
+
+    function maxReviewIndex() {
+      return Math.max(0, revSlides.length - reviewsPerView());
+    }
+
+    function syncReviewHeight() {
+      revSlides.forEach((slide) => { slide.style.minHeight = ''; });
+      const visible = revSlides.slice(revIndex, revIndex + reviewsPerView());
+      const height = Math.max(...visible.map((slide) => slide.offsetHeight));
+      visible.forEach((slide) => { slide.style.minHeight = height + 'px'; });
+      revStage.style.height = height + 'px';
+    }
+
+    function showReview(next, user) {
+      const max = maxReviewIndex();
+      if (next > max) revIndex = 0;
+      else if (next < 0) revIndex = max;
+      else revIndex = next;
+      const gap = parseFloat(getComputedStyle(revTrack).gap) || 0;
+      const step = revSlides[0].getBoundingClientRect().width + gap;
+      revTrack.style.transform = 'translateX(' + (-revIndex * step) + 'px)';
+      revSlides.forEach((slide, i) => {
+        const on = i >= revIndex && i < revIndex + reviewsPerView();
+        slide.setAttribute('aria-hidden', on ? 'false' : 'true');
+      });
+      const last = Math.min(revSlides.length, revIndex + reviewsPerView());
+      revCount.textContent = (revIndex + 1) + '–' + last + ' / ' + revSlides.length;
+      syncReviewHeight();
+      if (user) restartReviews();
+    }
+
+    function restartReviews() {
+      clearInterval(revTimer);
+      if (!motionOk) return;
+      revTimer = setInterval(() => showReview(revIndex + 1, false), 7000);
+    }
+
+    document.getElementById('revPrev').addEventListener('click', () => showReview(revIndex - 1, true));
+    document.getElementById('revNext').addEventListener('click', () => showReview(revIndex + 1, true));
+    revStage.addEventListener('pointerdown', (e) => {
+      revStartX = e.clientX;
+      revDelta = 0;
+      revStage.setPointerCapture(e.pointerId);
+      clearInterval(revTimer);
+    });
+    revStage.addEventListener('pointermove', (e) => {
+      if (!revStartX && revStartX !== 0) return;
+      if (e.buttons === 0 && e.pointerType === 'mouse') return;
+      revDelta = e.clientX - revStartX;
+    });
+    revStage.addEventListener('pointerup', () => {
+      if (Math.abs(revDelta) > 42) showReview(revIndex + (revDelta < 0 ? 1 : -1), true);
+      else restartReviews();
+      revStartX = 0;
+      revDelta = 0;
+    });
+    revStage.addEventListener('pointercancel', () => {
+      revStartX = 0;
+      revDelta = 0;
+      restartReviews();
+    });
+    document.querySelector('.rev__shell').addEventListener('mouseenter', () => clearInterval(revTimer));
+    document.querySelector('.rev__shell').addEventListener('mouseleave', restartReviews);
+    addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      const box = document.getElementById('reviews').getBoundingClientRect();
+      if (box.bottom < 80 || box.top > innerHeight - 80) return;
+      showReview(revIndex + (e.key === 'ArrowRight' ? 1 : -1), true);
+    });
+    addEventListener('resize', () => showReview(Math.min(revIndex, maxReviewIndex()), false));
+    if (document.fonts) document.fonts.ready.then(syncReviewHeight);
+    revSlides.forEach((slide) => {
+      const img = slide.querySelector('img');
+      if (img && !img.complete) img.addEventListener('load', syncReviewHeight);
+    });
+    showReview(0, false);
+    restartReviews();
+  </script>
+</body>
+</html>
