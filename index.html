@@ -692,50 +692,112 @@
 
     /* ===== REVIEWS ===== */
     .rev { background: var(--cream-2); padding: 4px 0 56px; }
-    .rev__row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
+    .rev__shell {
+      position: relative;
+      max-width: 860px;
+      margin: 0 auto;
     }
-    .card {
+    .rev__stage {
+      overflow: hidden;
+      border-radius: 28px;
       background: var(--paper);
-      border-radius: 20px;
-      padding: 18px 18px 16px;
-      box-shadow: 0 14px 34px rgba(92,78,69,.06);
-      display: grid;
-      grid-template-columns: 52px 1fr;
-      column-gap: 12px;
-      row-gap: 6px;
-      transform: translateY(22px);
-      opacity: 0;
-      align-content: start;
+      box-shadow: 0 18px 40px rgba(92,78,69,.08);
+      touch-action: pan-y;
+      transition: height .55s cubic-bezier(.16, 1, .3, 1);
     }
-    .rev.is-in .card {
-      animation: cardIn .8s cubic-bezier(.22,1,.36,1) both;
+    .rev__track {
+      display: flex;
+      align-items: flex-start;
+      transition: transform .7s cubic-bezier(.16, 1, .3, 1);
+      will-change: transform;
     }
-    .rev.is-in .card:nth-child(2) { animation-delay: .08s; }
-    .rev.is-in .card:nth-child(3) { animation-delay: .16s; }
-    .rev.is-in .card:nth-child(4) { animation-delay: .24s; }
-    .rev.is-in .card:nth-child(5) { animation-delay: .32s; }
-    .rev.is-in .card:nth-child(6) { animation-delay: .4s; }
-    @keyframes cardIn {
-      to { transform: none; opacity: 1; }
+    .rev-card {
+      flex: 0 0 100%;
+      min-width: 100%;
+      padding: 42px 72px 36px;
+      display: flex;
+      flex-direction: column;
+      min-height: 280px;
     }
-    .card img,
-    .card .ava {
-      width: 52px; height: 52px; border-radius: 50%;
-      object-fit: cover; grid-row: 1 / span 3;
-    }
-    .card .ava {
-      background: #ead9d0;
-      display: grid; place-items: center;
+    .rev-card__mark {
       font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: 22px;
-      color: var(--ink);
+      font-size: 72px;
+      line-height: .6;
+      color: #d7c0b4;
+      margin-bottom: 8px;
     }
-    .card q { font-size: 13px; color: var(--muted); quotes: "«" "»"; line-height: 1.45; }
-    .who { font-size: 12.5px; font-weight: 500; }
-    .stars { color: var(--btn); font-size: 11px; letter-spacing: 1px; }
+    .rev-card q {
+      quotes: none;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 28px;
+      font-weight: 500;
+      line-height: 1.28;
+      color: var(--ink);
+      margin: 0 0 28px;
+    }
+    .rev-card__who {
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .rev-card .ava {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: #ead9d0;
+      display: grid;
+      place-items: center;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 20px;
+      color: var(--ink);
+      flex-shrink: 0;
+    }
+    .who { font-size: 14px; font-weight: 500; }
+    .stars { color: var(--btn-d); font-size: 12px; letter-spacing: 2px; margin-top: 2px; }
+    .rev__btn {
+      position: absolute;
+      top: 50%;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #fff7f2;
+      color: var(--ink);
+      box-shadow: 0 10px 24px rgba(92,78,69,.1);
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      transform: translateY(-50%);
+      transition: transform .35s cubic-bezier(.16, 1, .3, 1), background .3s;
+      z-index: 2;
+    }
+    .rev__btn:hover { background: #ead9d0; }
+    .rev__btn--prev { left: -22px; }
+    .rev__btn--next { right: -22px; }
+    .rev__dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 18px;
+    }
+    .rev__dots button {
+      width: 8px;
+      height: 8px;
+      border-radius: 99px;
+      background: #dcc8be;
+      transition: width .35s cubic-bezier(.16, 1, .3, 1), background .3s;
+    }
+    .rev__dots button.is-on {
+      width: 22px;
+      background: var(--btn-d);
+    }
+    .rev__count {
+      text-align: center;
+      margin-top: 10px;
+      font-size: 12px;
+      letter-spacing: .16em;
+      color: var(--muted);
+    }
 
     /* ===== PRICE LIST (inside cards) ===== */
     .plist-block { display: none; }
@@ -948,7 +1010,7 @@
       .hero__orchids { display: none; }
       .svc { grid-template-columns: 1fr 1fr; }
       .svc .svc-card:nth-child(5) { grid-column: 1 / -1; }
-      .foot__grid, .rev__row { grid-template-columns: 1fr; }
+      .foot__grid { grid-template-columns: 1fr; }
       .still-wrap::after {
         background: linear-gradient(180deg,
           var(--cream) 0%,
@@ -1151,30 +1213,27 @@
       .ba { min-height: 170px; border-radius: 14px; }
 
       .rev { padding: 2px 0 22px; }
-      .rev__row {
-        display: grid;
-        grid-template-columns: 1fr;
-        gap: 8px;
-        width: auto;
-        margin: 0;
-        padding: 0;
-        overflow: visible;
-        scroll-snap-type: none;
+      .rev__stage { border-radius: 20px; }
+      .rev-card {
+        min-height: 240px;
+        padding: 22px 18px 18px;
       }
-      .rev .card {
-        flex: none;
-        max-width: none;
-        padding: 12px;
-        border-radius: 16px;
-        column-gap: 10px;
+      .rev-card__mark { font-size: 52px; }
+      .rev-card q { font-size: 22px; margin-bottom: 18px; }
+      .rev-card .ava { width: 40px; height: 40px; font-size: 18px; }
+      .who { font-size: 13px; }
+      .stars { font-size: 11px; }
+      .rev__btn {
+        top: auto;
+        bottom: -46px;
+        width: 38px;
+        height: 38px;
         transform: none;
-        opacity: 1;
       }
-      .rev .card img,
-      .rev .card .ava { width: 42px; height: 42px; font-size: 18px; }
-      .card q { font-size: 12.5px; }
-      .who { font-size: 11.5px; }
-      .stars { font-size: 10px; }
+      .rev__btn--prev { left: 0; }
+      .rev__btn--next { right: 0; }
+      .rev__dots { margin-top: 58px; }
+      .rev__count { margin-top: 8px; }
 
       .foot__grid { gap: 16px; padding: 18px 0 14px; }
       .foot h2 { font-size: 24px; margin-bottom: 6px; }
@@ -1506,44 +1565,82 @@
     <section class="rev" id="reviews" data-in>
       <div class="wrap">
         <h2 class="h2 serif" data-in>Отзывы клиентов</h2>
-        <div class="rev__row">
-          <article class="card">
-            <span class="ava" aria-hidden="true">С</span>
-            <q>Хожу в студию к Нике, хозяйке студии, в восторге от мастера. Очень чуткая, внимательная, никогда не будет ничего лишнего советовать, наоборот отговорит от того, что не нужно. Делает как себе, с любовью и заботой в каждом мгновении процедуры. Всегда подробно расскажет про всё, все препараты, все ампулы покажет, сроки годности продемонстрирует. Цены для центра Москвы приятные, кабинетики уютные, свежие, чистенькие.</q>
-            <div class="who">Стефания Сидлецкая</div>
-            <div class="stars">★★★★★</div>
-          </article>
-          <article class="card">
-            <span class="ava" aria-hidden="true">А</span>
-            <q>Очень довольна посещением этой косметологической клиники! С первого момента чувствуется высокий уровень сервиса — приветливый персонал, уютная атмосфера и внимательное отношение к каждому клиенту. Отдельно хочу отметить профессионализм специалистов: всё подробно объяснили, подобрали процедуры именно под мои запросы и тип кожи, ничего лишнего не навязывали. Во время процедуры было максимально комфортно, всё стерильно и аккуратно. Врач-косметолог Ника — отдельная любовь, спасибо ей за грамотный подход.</q>
-            <div class="who">Анастасия Бойко</div>
-            <div class="stars">★★★★★</div>
-          </article>
-          <article class="card">
-            <span class="ava" aria-hidden="true">А</span>
-            <q>Хочу сказать вам огромное спасибо за губки. Они просто идеальные. Меня особенно удивило, что нет ни одного синяка. Обычно после процедуры уже через час у меня губы были все в синяках. Лёгкая рука у вас.</q>
-            <div class="who">Александра</div>
-            <div class="stars">★★★★★</div>
-          </article>
-          <article class="card">
-            <span class="ava" aria-hidden="true">Н</span>
-            <q>Следов вообще не осталось. Ни папул, ни проколов. Да, и невероятно, но факт: кожа выглядит лучше, ушла серость. В общем кожа говорит — гранд мерси! Через 2 недели ещё раз надо сделать.</q>
-            <div class="who">Клиентка после биоревитализации</div>
-            <div class="stars">★★★★★</div>
-          </article>
-          <article class="card">
-            <span class="ava" aria-hidden="true">С</span>
-            <q>Все в шоке с губ. Сочные, мощные. Ооо, кайф.</q>
-            <div class="who">С.</div>
-            <div class="stars">★★★★★</div>
-          </article>
-          <article class="card">
-            <span class="ava" aria-hidden="true">♡</span>
-            <q>Ты просто чудо.</q>
-            <div class="who">Клиентка</div>
-            <div class="stars">★★★★★</div>
-          </article>
+        <div class="rev__shell">
+          <button class="rev__btn rev__btn--prev" type="button" id="revPrev" aria-label="Предыдущий отзыв">←</button>
+          <div class="rev__stage" id="revStage" aria-roledescription="карусель" aria-label="Отзывы клиентов">
+            <div class="rev__track" id="revTrack">
+              <article class="rev-card">
+                <div class="rev-card__mark" aria-hidden="true">“</div>
+                <q>Хожу в студию к Нике, хозяйке студии, в восторге от мастера. Очень чуткая, внимательная, никогда не будет ничего лишнего советовать, наоборот отговорит от того, что не нужно. Делает как себе, с любовью и заботой в каждом мгновении процедуры. Всегда подробно расскажет про всё, все препараты, все ампулы покажет, сроки годности продемонстрирует. Цены для центра Москвы приятные, кабинетики уютные, свежие, чистенькие.</q>
+                <div class="rev-card__who">
+                  <span class="ava" aria-hidden="true">С</span>
+                  <div>
+                    <div class="who">Стефания Сидлецкая</div>
+                    <div class="stars" aria-label="5 из 5">★★★★★</div>
+                  </div>
+                </div>
+              </article>
+              <article class="rev-card">
+                <div class="rev-card__mark" aria-hidden="true">“</div>
+                <q>Очень довольна посещением этой косметологической клиники! С первого момента чувствуется высокий уровень сервиса — приветливый персонал, уютная атмосфера и внимательное отношение к каждому клиенту. Отдельно хочу отметить профессионализм специалистов: всё подробно объяснили, подобрали процедуры именно под мои запросы и тип кожи, ничего лишнего не навязывали. Во время процедуры было максимально комфортно, всё стерильно и аккуратно. Врач-косметолог Ника — отдельная любовь, спасибо ей за грамотный подход.</q>
+                <div class="rev-card__who">
+                  <span class="ava" aria-hidden="true">А</span>
+                  <div>
+                    <div class="who">Анастасия Бойко</div>
+                    <div class="stars" aria-label="5 из 5">★★★★★</div>
+                  </div>
+                </div>
+              </article>
+              <article class="rev-card">
+                <div class="rev-card__mark" aria-hidden="true">“</div>
+                <q>Хочу сказать вам огромное спасибо за губки. Они просто идеальные. Меня особенно удивило, что нет ни одного синяка. Обычно после процедуры уже через час у меня губы были все в синяках. Лёгкая рука у вас.</q>
+                <div class="rev-card__who">
+                  <span class="ava" aria-hidden="true">А</span>
+                  <div>
+                    <div class="who">Александра</div>
+                    <div class="stars" aria-label="5 из 5">★★★★★</div>
+                  </div>
+                </div>
+              </article>
+              <article class="rev-card">
+                <div class="rev-card__mark" aria-hidden="true">“</div>
+                <q>Следов вообще не осталось. Ни папул, ни проколов. Да, и невероятно, но факт: кожа выглядит лучше, ушла серость. В общем кожа говорит — гранд мерси! Через 2 недели ещё раз надо сделать.</q>
+                <div class="rev-card__who">
+                  <span class="ava" aria-hidden="true">Н</span>
+                  <div>
+                    <div class="who">Клиентка после биоревитализации</div>
+                    <div class="stars" aria-label="5 из 5">★★★★★</div>
+                  </div>
+                </div>
+              </article>
+              <article class="rev-card">
+                <div class="rev-card__mark" aria-hidden="true">“</div>
+                <q>Все в шоке с губ. Сочные, мощные. Ооо, кайф.</q>
+                <div class="rev-card__who">
+                  <span class="ava" aria-hidden="true">С</span>
+                  <div>
+                    <div class="who">С.</div>
+                    <div class="stars" aria-label="5 из 5">★★★★★</div>
+                  </div>
+                </div>
+              </article>
+              <article class="rev-card">
+                <div class="rev-card__mark" aria-hidden="true">“</div>
+                <q>Ты просто чудо.</q>
+                <div class="rev-card__who">
+                  <span class="ava" aria-hidden="true">♡</span>
+                  <div>
+                    <div class="who">Клиентка</div>
+                    <div class="stars" aria-label="5 из 5">★★★★★</div>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+          <button class="rev__btn rev__btn--next" type="button" id="revNext" aria-label="Следующий отзыв">→</button>
         </div>
+        <div class="rev__dots" id="revDots"></div>
+        <div class="rev__count" id="revCount">01 — 06</div>
       </div>
     </section>
   </main>
@@ -1757,6 +1854,85 @@
       placePanel(current);
       setOrigin(current);
     });
+
+    const revStage = document.getElementById('revStage');
+    const revTrack = document.getElementById('revTrack');
+    const revSlides = [...revTrack.querySelectorAll('.rev-card')];
+    const revDots = document.getElementById('revDots');
+    const revCount = document.getElementById('revCount');
+    let revIndex = 0;
+    let revTimer = 0;
+    let revStartX = 0;
+    let revDelta = 0;
+
+    revSlides.forEach((_, i) => {
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.setAttribute('aria-label', 'Отзыв ' + (i + 1));
+      dot.addEventListener('click', () => showReview(i, true));
+      revDots.append(dot);
+    });
+
+    function pad(n) { return String(n).padStart(2, '0'); }
+
+    function syncReviewHeight() {
+      revStage.style.height = revSlides[revIndex].offsetHeight + 'px';
+    }
+
+    function showReview(next, user) {
+      revIndex = (next + revSlides.length) % revSlides.length;
+      revTrack.style.transform = 'translateX(' + (-revIndex * 100) + '%)';
+      revSlides.forEach((slide, i) => {
+        slide.setAttribute('aria-hidden', i === revIndex ? 'false' : 'true');
+      });
+      [...revDots.children].forEach((dot, i) => dot.classList.toggle('is-on', i === revIndex));
+      revCount.textContent = pad(revIndex + 1) + ' — ' + pad(revSlides.length);
+      syncReviewHeight();
+      if (user) restartReviews();
+    }
+
+    function restartReviews() {
+      clearInterval(revTimer);
+      if (!motionOk) return;
+      revTimer = setInterval(() => showReview(revIndex + 1, false), 7000);
+    }
+
+    document.getElementById('revPrev').addEventListener('click', () => showReview(revIndex - 1, true));
+    document.getElementById('revNext').addEventListener('click', () => showReview(revIndex + 1, true));
+    revStage.addEventListener('pointerdown', (e) => {
+      revStartX = e.clientX;
+      revDelta = 0;
+      revStage.setPointerCapture(e.pointerId);
+      clearInterval(revTimer);
+    });
+    revStage.addEventListener('pointermove', (e) => {
+      if (!revStartX && revStartX !== 0) return;
+      if (e.buttons === 0 && e.pointerType === 'mouse') return;
+      revDelta = e.clientX - revStartX;
+    });
+    revStage.addEventListener('pointerup', () => {
+      if (Math.abs(revDelta) > 42) showReview(revIndex + (revDelta < 0 ? 1 : -1), true);
+      else restartReviews();
+      revStartX = 0;
+      revDelta = 0;
+    });
+    revStage.addEventListener('pointercancel', () => {
+      revStartX = 0;
+      revDelta = 0;
+      restartReviews();
+    });
+    document.querySelector('.rev__shell').addEventListener('mouseenter', () => clearInterval(revTimer));
+    document.querySelector('.rev__shell').addEventListener('mouseleave', restartReviews);
+    addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      const box = document.getElementById('reviews').getBoundingClientRect();
+      if (box.bottom < 80 || box.top > innerHeight - 80) return;
+      showReview(revIndex + (e.key === 'ArrowRight' ? 1 : -1), true);
+    });
+    addEventListener('resize', syncReviewHeight);
+    if (document.fonts) document.fonts.ready.then(syncReviewHeight);
+    showReview(0, false);
+    restartReviews();
   </script>
 </body>
 </html>
