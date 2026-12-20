@@ -664,17 +664,32 @@
       row-gap: 6px;
       transform: translateY(22px);
       opacity: 0;
+      align-content: start;
     }
     .rev.is-in .card {
       animation: cardIn .8s cubic-bezier(.22,1,.36,1) both;
     }
-    .rev.is-in .card:nth-child(2) { animation-delay: .12s; }
-    .rev.is-in .card:nth-child(3) { animation-delay: .24s; }
+    .rev.is-in .card:nth-child(2) { animation-delay: .08s; }
+    .rev.is-in .card:nth-child(3) { animation-delay: .16s; }
+    .rev.is-in .card:nth-child(4) { animation-delay: .24s; }
+    .rev.is-in .card:nth-child(5) { animation-delay: .32s; }
+    .rev.is-in .card:nth-child(6) { animation-delay: .4s; }
     @keyframes cardIn {
       to { transform: none; opacity: 1; }
     }
-    .card img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; grid-row: 1 / span 3; }
-    .card q { font-size: 13px; color: var(--muted); quotes: "«" "»"; }
+    .card img,
+    .card .ava {
+      width: 52px; height: 52px; border-radius: 50%;
+      object-fit: cover; grid-row: 1 / span 3;
+    }
+    .card .ava {
+      background: #ead9d0;
+      display: grid; place-items: center;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 22px;
+      color: var(--ink);
+    }
+    .card q { font-size: 13px; color: var(--muted); quotes: "«" "»"; line-height: 1.45; }
     .who { font-size: 12.5px; font-weight: 500; }
     .stars { color: var(--btn); font-size: 11px; letter-spacing: 1px; }
 
@@ -1107,7 +1122,8 @@
         transform: none;
         opacity: 1;
       }
-      .rev .card img { width: 42px; height: 42px; }
+      .rev .card img,
+      .rev .card .ava { width: 42px; height: 42px; font-size: 18px; }
       .card q { font-size: 12.5px; }
       .who { font-size: 11.5px; }
       .stars { font-size: 10px; }
@@ -1273,17 +1289,6 @@
           </button>
         </div>
 
-        <div class="svc-extra">
-          <button class="svc-card" type="button" data-price="lipolytic" aria-expanded="false">
-            <div><h3 class="serif">Липолитик</h3><p>от 6 500 ₽</p></div>
-            <span class="go">→</span>
-          </button>
-          <button class="svc-card" type="button" data-price="hair" aria-expanded="false">
-            <div><h3 class="serif">Мезотерапия волос</h3><p>от 5 500 ₽</p></div>
-            <span class="go">→</span>
-          </button>
-        </div>
-
         <div class="svc-panel" id="svcPanel" aria-hidden="true">
           <div class="svc-panel__clip">
             <div class="svc-panel__sheet">
@@ -1294,6 +1299,17 @@
               <a class="btn" href="https://instagram.com/_dr.ruslanovna_?utm_medium=copy_link" target="_blank" rel="noopener noreferrer">Записаться →</a>
             </div>
           </div>
+        </div>
+
+        <div class="svc-extra">
+          <button class="svc-card" type="button" data-price="lipolytic" aria-expanded="false">
+            <div><h3 class="serif">Липолитик</h3><p>от 6 500 ₽</p></div>
+            <span class="go">→</span>
+          </button>
+          <button class="svc-card" type="button" data-price="hair" aria-expanded="false">
+            <div><h3 class="serif">Мезотерапия волос</h3><p>от 5 500 ₽</p></div>
+            <span class="go">→</span>
+          </button>
         </div>
 
         <template id="tpl-lips">
@@ -1444,21 +1460,39 @@
         <h2 class="h2 serif" data-in>Отзывы клиентов</h2>
         <div class="rev__row">
           <article class="card">
-            <img src="img/avatar-1.jpg" alt="">
-            <q>Очень довольна результатом! Кожа стала более упругой и сияющей. Спасибо за профессионализм!</q>
-            <div class="who">Анна, 32 года</div>
+            <span class="ava" aria-hidden="true">С</span>
+            <q>Хожу в студию к Нике, хозяйке студии, в восторге от мастера. Очень чуткая, внимательная, никогда не будет ничего лишнего советовать, наоборот отговорит от того, что не нужно. Делает как себе, с любовью и заботой в каждом мгновении процедуры. Всегда подробно расскажет про всё, все препараты, все ампулы покажет, сроки годности продемонстрирует. Цены для центра Москвы приятные, кабинетики уютные, свежие, чистенькие.</q>
+            <div class="who">Стефания Сидлецкая</div>
             <div class="stars">★★★★★</div>
           </article>
           <article class="card">
-            <img src="img/avatar-2.jpg" alt="">
-            <q>Лучший косметолог! Атмосфера, подход, результат — всё на высшем уровне.</q>
-            <div class="who">Мария, 28 лет</div>
+            <span class="ava" aria-hidden="true">А</span>
+            <q>Очень довольна посещением этой косметологической клиники! С первого момента чувствуется высокий уровень сервиса — приветливый персонал, уютная атмосфера и внимательное отношение к каждому клиенту. Отдельно хочу отметить профессионализм специалистов: всё подробно объяснили, подобрали процедуры именно под мои запросы и тип кожи, ничего лишнего не навязывали. Во время процедуры было максимально комфортно, всё стерильно и аккуратно. Врач-косметолог Ника — отдельная любовь, спасибо ей за грамотный подход.</q>
+            <div class="who">Анастасия Бойко</div>
             <div class="stars">★★★★★</div>
           </article>
           <article class="card">
-            <img src="img/avatar-3.jpg" alt="">
-            <q>Забота, качество и красота. Рекомендую от всей души!</q>
-            <div class="who">Екатерина, 35 лет</div>
+            <span class="ava" aria-hidden="true">А</span>
+            <q>Хочу сказать вам огромное спасибо за губки. Они просто идеальные. Меня особенно удивило, что нет ни одного синяка. Обычно после процедуры уже через час у меня губы были все в синяках. Лёгкая рука у вас.</q>
+            <div class="who">Александра</div>
+            <div class="stars">★★★★★</div>
+          </article>
+          <article class="card">
+            <span class="ava" aria-hidden="true">Н</span>
+            <q>Следов вообще не осталось. Ни папул, ни проколов. Да, и невероятно, но факт: кожа выглядит лучше, ушла серость. В общем кожа говорит — гранд мерси! Через 2 недели ещё раз надо сделать.</q>
+            <div class="who">Клиентка после биоревитализации</div>
+            <div class="stars">★★★★★</div>
+          </article>
+          <article class="card">
+            <span class="ava" aria-hidden="true">С</span>
+            <q>Все в шоке с губ. Сочные, мощные. Ооо, кайф.</q>
+            <div class="who">С.</div>
+            <div class="stars">★★★★★</div>
+          </article>
+          <article class="card">
+            <span class="ava" aria-hidden="true">♡</span>
+            <q>Ты просто чудо.</q>
+            <div class="who">Клиентка</div>
             <div class="stars">★★★★★</div>
           </article>
         </div>
@@ -1559,7 +1593,7 @@
     const phoneMq = matchMedia('(max-width: 759px)');
 
     function restorePanel() {
-      svcExtra.after(svcPanel);
+      svcGrid.after(svcPanel);
     }
 
     function setOrigin(card) {
