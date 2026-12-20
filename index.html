@@ -691,112 +691,93 @@
     .ba input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; margin: 0; }
 
     /* ===== REVIEWS ===== */
-    .rev { background: var(--cream-2); padding: 4px 0 56px; }
-    .rev__shell {
-      position: relative;
-      max-width: 860px;
-      margin: 0 auto;
+    .rev { background: var(--cream-2); padding: 4px 0 48px; }
+    .rev__meta {
+      text-align: center;
+      margin: -12px 0 18px;
+      font-size: 13px;
+      color: var(--muted);
     }
+    .rev__meta a { color: var(--ink); border-bottom: 1px solid rgba(92,74,68,.2); }
+    .rev__shell { position: relative; padding: 0 44px; }
     .rev__stage {
       overflow: hidden;
-      border-radius: 28px;
-      background: var(--paper);
-      box-shadow: 0 18px 40px rgba(92,78,69,.08);
       touch-action: pan-y;
-      transition: height .55s cubic-bezier(.16, 1, .3, 1);
+      transition: height .45s cubic-bezier(.16, 1, .3, 1);
     }
     .rev__track {
       display: flex;
       align-items: flex-start;
-      transition: transform .7s cubic-bezier(.16, 1, .3, 1);
+      gap: 12px;
+      transition: transform .6s cubic-bezier(.16, 1, .3, 1);
       will-change: transform;
     }
     .rev-card {
-      flex: 0 0 100%;
-      min-width: 100%;
-      padding: 42px 72px 36px;
+      flex: 0 0 calc((100% - 24px) / 3);
+      min-width: 0;
+      padding: 16px 16px 14px;
       display: flex;
       flex-direction: column;
-      min-height: 280px;
-    }
-    .rev-card__mark {
-      font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: 72px;
-      line-height: .6;
-      color: #d7c0b4;
-      margin-bottom: 8px;
-    }
-    .rev-card q {
-      quotes: none;
-      font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: 28px;
-      font-weight: 500;
-      line-height: 1.28;
-      color: var(--ink);
-      margin: 0 0 28px;
+      background: var(--paper);
+      border-radius: 18px;
+      box-shadow: 0 10px 24px rgba(92,78,69,.06);
     }
     .rev-card__who {
-      margin-top: auto;
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
+      margin-bottom: 10px;
     }
     .rev-card .ava {
-      width: 46px;
-      height: 46px;
+      width: 42px;
+      height: 42px;
       border-radius: 50%;
+      object-fit: cover;
       background: #ead9d0;
-      display: grid;
-      place-items: center;
-      font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: 20px;
-      color: var(--ink);
       flex-shrink: 0;
     }
-    .who { font-size: 14px; font-weight: 500; }
-    .stars { color: var(--btn-d); font-size: 12px; letter-spacing: 2px; margin-top: 2px; }
+    .who { font-size: 13.5px; font-weight: 500; line-height: 1.2; }
+    .stars { color: var(--btn-d); font-size: 11px; letter-spacing: 1px; margin-top: 2px; }
+    .rev-card q {
+      quotes: none;
+      font-size: 13.5px;
+      line-height: 1.45;
+      color: var(--muted);
+      margin: 0;
+    }
+    .rev-card__date {
+      margin-top: auto;
+      padding-top: 10px;
+      font-size: 11.5px;
+      color: #a8948c;
+    }
     .rev__btn {
       position: absolute;
       top: 50%;
-      width: 44px;
-      height: 44px;
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
       background: #fff7f2;
       color: var(--ink);
-      box-shadow: 0 10px 24px rgba(92,78,69,.1);
+      box-shadow: 0 8px 18px rgba(92,78,69,.1);
       display: grid;
       place-items: center;
-      font-size: 18px;
+      font-size: 16px;
       transform: translateY(-50%);
-      transition: transform .35s cubic-bezier(.16, 1, .3, 1), background .3s;
       z-index: 2;
     }
     .rev__btn:hover { background: #ead9d0; }
-    .rev__btn--prev { left: -22px; }
-    .rev__btn--next { right: -22px; }
-    .rev__dots {
-      display: flex;
-      justify-content: center;
-      gap: 8px;
-      margin-top: 18px;
-    }
-    .rev__dots button {
-      width: 8px;
-      height: 8px;
-      border-radius: 99px;
-      background: #dcc8be;
-      transition: width .35s cubic-bezier(.16, 1, .3, 1), background .3s;
-    }
-    .rev__dots button.is-on {
-      width: 22px;
-      background: var(--btn-d);
-    }
+    .rev__btn--prev { left: 0; }
+    .rev__btn--next { right: 0; }
     .rev__count {
       text-align: center;
-      margin-top: 10px;
+      margin-top: 14px;
       font-size: 12px;
-      letter-spacing: .16em;
+      letter-spacing: .14em;
       color: var(--muted);
+    }
+    @media (max-width: 1099px) {
+      .rev-card { flex-basis: calc((100% - 12px) / 2); }
     }
 
     /* ===== PRICE LIST (inside cards) ===== */
@@ -1213,27 +1194,30 @@
       .ba { min-height: 170px; border-radius: 14px; }
 
       .rev { padding: 2px 0 22px; }
-      .rev__stage { border-radius: 20px; }
+      .rev__shell { padding: 0; }
+      .rev__meta { margin: -6px 0 12px; font-size: 12px; }
+      .rev__track { gap: 8px; }
       .rev-card {
-        min-height: 240px;
-        padding: 22px 18px 18px;
+        flex-basis: calc((100% - 8px) / 2);
+        padding: 12px 12px 10px;
+        border-radius: 16px;
       }
-      .rev-card__mark { font-size: 52px; }
-      .rev-card q { font-size: 22px; margin-bottom: 18px; }
-      .rev-card .ava { width: 40px; height: 40px; font-size: 18px; }
-      .who { font-size: 13px; }
-      .stars { font-size: 11px; }
+      .rev-card .ava { width: 34px; height: 34px; }
+      .rev-card__who { gap: 8px; margin-bottom: 8px; }
+      .who { font-size: 12px; }
+      .stars { font-size: 10px; }
+      .rev-card q { font-size: 12px; line-height: 1.4; }
+      .rev-card__date { font-size: 10.5px; padding-top: 8px; }
       .rev__btn {
         top: auto;
-        bottom: -46px;
-        width: 38px;
-        height: 38px;
+        bottom: -42px;
+        width: 34px;
+        height: 34px;
         transform: none;
       }
       .rev__btn--prev { left: 0; }
       .rev__btn--next { right: 0; }
-      .rev__dots { margin-top: 58px; }
-      .rev__count { margin-top: 8px; }
+      .rev__count { margin-top: 52px; }
 
       .foot__grid { gap: 16px; padding: 18px 0 14px; }
       .foot h2 { font-size: 24px; margin-bottom: 6px; }
@@ -1565,84 +1549,239 @@
     <section class="rev" id="reviews" data-in>
       <div class="wrap">
         <h2 class="h2 serif" data-in>Отзывы клиентов</h2>
+        <p class="rev__meta">4,7 · 20 отзывов на <a href="https://yandex.ru/maps/org/dr_ruslanovna/235793963994/reviews/" target="_blank" rel="noopener noreferrer">Яндекс Картах</a></p>
         <div class="rev__shell">
-          <button class="rev__btn rev__btn--prev" type="button" id="revPrev" aria-label="Предыдущий отзыв">←</button>
+          <button class="rev__btn rev__btn--prev" type="button" id="revPrev" aria-label="Предыдущие отзывы">←</button>
           <div class="rev__stage" id="revStage" aria-roledescription="карусель" aria-label="Отзывы клиентов">
             <div class="rev__track" id="revTrack">
               <article class="rev-card">
-                <div class="rev-card__mark" aria-hidden="true">“</div>
-                <q>Хожу в студию к Нике, хозяйке студии, в восторге от мастера. Очень чуткая, внимательная, никогда не будет ничего лишнего советовать, наоборот отговорит от того, что не нужно. Делает как себе, с любовью и заботой в каждом мгновении процедуры. Всегда подробно расскажет про всё, все препараты, все ампулы покажет, сроки годности продемонстрирует. Цены для центра Москвы приятные, кабинетики уютные, свежие, чистенькие.</q>
                 <div class="rev-card__who">
-                  <span class="ava" aria-hidden="true">С</span>
+                  <img class="ava" src="img/reviews/01.jpg" alt="" width="44" height="44">
                   <div>
-                    <div class="who">Стефания Сидлецкая</div>
+                    <div class="who">Elena773</div>
                     <div class="stars" aria-label="5 из 5">★★★★★</div>
                   </div>
                 </div>
+                <q>Ника, косметолог от Бога🥰🌞 Она большой профессионал своего дела! 🌺🌺🌺 Я была у нее на процедуре фулфейс и осталась ооочень довольна!!! Она видит в каждом клиенте свою красоту, раскрывает её и преображает!!! 🌞❤️ Я ей очень благодарна!!!❤️🤗🌹🌹🌹🌹🌹</q>
+                <div class="rev-card__date">15 сентября 2025</div>
               </article>
               <article class="rev-card">
-                <div class="rev-card__mark" aria-hidden="true">“</div>
-                <q>Очень довольна посещением этой косметологической клиники! С первого момента чувствуется высокий уровень сервиса — приветливый персонал, уютная атмосфера и внимательное отношение к каждому клиенту. Отдельно хочу отметить профессионализм специалистов: всё подробно объяснили, подобрали процедуры именно под мои запросы и тип кожи, ничего лишнего не навязывали. Во время процедуры было максимально комфортно, всё стерильно и аккуратно. Врач-косметолог Ника — отдельная любовь, спасибо ей за грамотный подход.</q>
                 <div class="rev-card__who">
-                  <span class="ava" aria-hidden="true">А</span>
+                  <img class="ava" src="img/reviews/02.jpg" alt="" width="44" height="44">
                   <div>
-                    <div class="who">Анастасия Бойко</div>
+                    <div class="who">Ульяна М.</div>
                     <div class="stars" aria-label="5 из 5">★★★★★</div>
                   </div>
                 </div>
+                <q>Человек с золотыми руками и профессиональным подходом . Только она смогла исправить асимметрию от прошлого косметолога , и дальше поддерживать красоту визуала . Я еще не видела человека , что бы так вкладывался в свою работу как душевно так и физически как она . Прекрасный салон с моим любимым и шикарным профессионалом )</q>
+                <div class="rev-card__date">17 апреля 2024</div>
               </article>
               <article class="rev-card">
-                <div class="rev-card__mark" aria-hidden="true">“</div>
-                <q>Хочу сказать вам огромное спасибо за губки. Они просто идеальные. Меня особенно удивило, что нет ни одного синяка. Обычно после процедуры уже через час у меня губы были все в синяках. Лёгкая рука у вас.</q>
                 <div class="rev-card__who">
-                  <span class="ava" aria-hidden="true">А</span>
+                  <img class="ava" src="img/reviews/03.jpg" alt="" width="44" height="44">
                   <div>
-                    <div class="who">Александра</div>
+                    <div class="who">Людмила</div>
                     <div class="stars" aria-label="5 из 5">★★★★★</div>
                   </div>
                 </div>
+                <q>Самый лучший косметолог❤️ Уже год хожу к Нике и всегда довольна результатом Очень приятная девушка,всегда встречает с улыбкой и зарядает позитивом Всем советую этого косметолога,не пожалете если придете к ней😍</q>
+                <div class="rev-card__date">17 апреля 2024</div>
               </article>
               <article class="rev-card">
-                <div class="rev-card__mark" aria-hidden="true">“</div>
-                <q>Следов вообще не осталось. Ни папул, ни проколов. Да, и невероятно, но факт: кожа выглядит лучше, ушла серость. В общем кожа говорит — гранд мерси! Через 2 недели ещё раз надо сделать.</q>
                 <div class="rev-card__who">
-                  <span class="ava" aria-hidden="true">Н</span>
+                  <img class="ava" src="img/reviews/04.jpg" alt="" width="44" height="44">
                   <div>
-                    <div class="who">Клиентка после биоревитализации</div>
+                    <div class="who">Александра А</div>
                     <div class="stars" aria-label="5 из 5">★★★★★</div>
                   </div>
                 </div>
+                <q>Грамотный косметолог, все расскажет, посоветует и что не мало важно отговорит! Делала и Ники губки, ботокс, сейчас курс био) Советую!</q>
+                <div class="rev-card__date">14 мая 2024</div>
               </article>
               <article class="rev-card">
-                <div class="rev-card__mark" aria-hidden="true">“</div>
-                <q>Все в шоке с губ. Сочные, мощные. Ооо, кайф.</q>
                 <div class="rev-card__who">
-                  <span class="ava" aria-hidden="true">С</span>
+                  <img class="ava" src="img/reviews/05.jpg" alt="" width="44" height="44">
                   <div>
-                    <div class="who">С.</div>
+                    <div class="who">Маргарита</div>
                     <div class="stars" aria-label="5 из 5">★★★★★</div>
                   </div>
                 </div>
+                <q>Косметолог очень ответственно подходит к своей работе,внимательная,всегда учитывает пожелания клиенток. Не навязывает лишних процедур😍</q>
+                <div class="rev-card__date">14 мая 2024</div>
               </article>
               <article class="rev-card">
-                <div class="rev-card__mark" aria-hidden="true">“</div>
-                <q>Ты просто чудо.</q>
                 <div class="rev-card__who">
-                  <span class="ava" aria-hidden="true">♡</span>
+                  <img class="ava" src="img/reviews/06.jpg" alt="" width="44" height="44">
                   <div>
-                    <div class="who">Клиентка</div>
+                    <div class="who">Carina Lessova</div>
                     <div class="stars" aria-label="5 из 5">★★★★★</div>
                   </div>
                 </div>
+                <q>Чудесный специалист , принимает в очень красивом салоне ! Ручки золотые , я счастлива , что нашла такого специалиста❤️❤️🥰🥰🥰</q>
+                <div class="rev-card__date">21 апреля 2024</div>
+              </article>
+              <article class="rev-card">
+                <div class="rev-card__who">
+                  <img class="ava" src="img/reviews/07.jpg" alt="" width="44" height="44">
+                  <div>
+                    <div class="who">Бобкова Светлана</div>
+                    <div class="stars" aria-label="5 из 5">★★★★★</div>
+                  </div>
+                </div>
+                <q>Делала губы, очень красиво , рекомендовала знакомым , никто не разочарован в докторе! Комфортное общение и замечательный специалист.</q>
+                <div class="rev-card__date">14 мая 2024</div>
+              </article>
+              <article class="rev-card">
+                <div class="rev-card__who">
+                  <img class="ava" src="img/reviews/08.jpg" alt="" width="44" height="44">
+                  <div>
+                    <div class="who">Sveta</div>
+                    <div class="stars" aria-label="5 из 5">★★★★★</div>
+                  </div>
+                </div>
+                <q>Лучше место на Арбате ❤️ Всем советую !! Дизайн вообще пушка , получаются очень красивые фотографии- на заметку Так же делаю губки у моего любимого мастера Ника ❤️✨ на протяжение долгих лет За это время я уходила от нее всегда с идеальным результатом! И без единого Синяка ! От всего сердца советую</q>
+                <div class="rev-card__date">17 апреля 2024</div>
+              </article>
+              <article class="rev-card">
+                <div class="rev-card__who">
+                  <img class="ava" src="img/reviews/09.jpg" alt="" width="44" height="44">
+                  <div>
+                    <div class="who">Амина К</div>
+                    <div class="stars" aria-label="5 из 5">★★★★★</div>
+                  </div>
+                </div>
+                <q>Очень хороший косметолог,хожу только к ней ,все делает очень красиво и аккуратно😍👍</q>
+                <div class="rev-card__date">17 апреля 2024</div>
+              </article>
+              <article class="rev-card">
+                <div class="rev-card__who">
+                  <img class="ava" src="img/reviews/10.jpg" alt="" width="44" height="44">
+                  <div>
+                    <div class="who">Василиса Геннадьевна</div>
+                    <div class="stars" aria-label="5 из 5">★★★★★</div>
+                  </div>
+                </div>
+                <q>Очень хороший специалист , всё круто объяснила , и сделали нереальную красоту !❤️</q>
+                <div class="rev-card__date">17 апреля 2024</div>
+              </article>
+              <article class="rev-card">
+                <div class="rev-card__who">
+                  <img class="ava" src="img/reviews/11.jpg" alt="" width="44" height="44">
+                  <div>
+                    <div class="who">Справедливо Справедлив</div>
+                    <div class="stars" aria-label="5 из 5">★★★★★</div>
+                  </div>
+                </div>
+                <q>Ника,дорогая спасибо огромное!Я очень довольна!Губы пушка🥰😘😍отек спал как только доехала домой🫶🏼я твоя на веки!Продолжай в том же духе,ты умничка!!!!😝🥰🫶🏼</q>
+                <div class="rev-card__date">23 апреля 2024</div>
+              </article>
+              <article class="rev-card">
+                <div class="rev-card__who">
+                  <img class="ava" src="img/reviews/12.jpg" alt="" width="44" height="44">
+                  <div>
+                    <div class="who">Наташа С.</div>
+                    <div class="stars" aria-label="5 из 5">★★★★★</div>
+                  </div>
+                </div>
+                <q>Вообще не больно ! Я так счастлива ! И даже нет синяков ! Золотые руки ! Спасибо ! Советую 🔥</q>
+                <div class="rev-card__date">19 июня 2024</div>
+              </article>
+              <article class="rev-card">
+                <div class="rev-card__who">
+                  <img class="ava" src="img/reviews/13.jpg" alt="" width="44" height="44">
+                  <div>
+                    <div class="who">лейла</div>
+                    <div class="stars" aria-label="5 из 5">★★★★★</div>
+                  </div>
+                </div>
+                <q>Лучшая ! Теперь только к ней ! Если хотите аккуратно все , и что бы не втюхали , а посоветовали то что надо , то Вам именно к ней 🫶🫶🔥</q>
+                <div class="rev-card__date">20 апреля 2024</div>
+              </article>
+              <article class="rev-card">
+                <div class="rev-card__who">
+                  <img class="ava" src="img/reviews/14.jpg" alt="" width="44" height="44">
+                  <div>
+                    <div class="who">Минат Садулаева</div>
+                    <div class="stars" aria-label="5 из 5">★★★★★</div>
+                  </div>
+                </div>
+                <q>Спасибо за красоту !! Очень легкая рука ! Обязательно ещё приеду ❤️</q>
+                <div class="rev-card__date">2 мая 2024</div>
+              </article>
+              <article class="rev-card">
+                <div class="rev-card__who">
+                  <img class="ava" src="img/reviews/15.jpg" alt="" width="44" height="44">
+                  <div>
+                    <div class="who">Елена Онопченко</div>
+                    <div class="stars" aria-label="5 из 5">★★★★★</div>
+                  </div>
+                </div>
+                <q>Очень отзывчивая и замечательная, как человек, как и специалист😘😘😘</q>
+                <div class="rev-card__date">15 мая 2024</div>
+              </article>
+              <article class="rev-card">
+                <div class="rev-card__who">
+                  <img class="ava" src="img/reviews/16.jpg" alt="" width="44" height="44">
+                  <div>
+                    <div class="who">элина т.</div>
+                    <div class="stars" aria-label="5 из 5">★★★★★</div>
+                  </div>
+                </div>
+                <q>Чудесная доктор !! Теперь только к ней !!♥️♥️</q>
+                <div class="rev-card__date">10 мая 2024</div>
+              </article>
+              <article class="rev-card">
+                <div class="rev-card__who">
+                  <img class="ava" src="img/reviews/17.jpg" alt="" width="44" height="44">
+                  <div>
+                    <div class="who">Диана хныкина</div>
+                    <div class="stars" aria-label="5 из 5">★★★★★</div>
+                  </div>
+                </div>
+                <q>Лучшая в своем деле ! Спасибо ! Теперь я только к Вам ❤️🙏🏻</q>
+                <div class="rev-card__date">17 апреля 2024</div>
+              </article>
+              <article class="rev-card">
+                <div class="rev-card__who">
+                  <img class="ava" src="img/reviews/18.jpg" alt="" width="44" height="44">
+                  <div>
+                    <div class="who">заира к.</div>
+                    <div class="stars" aria-label="5 из 5">★★★★★</div>
+                  </div>
+                </div>
+                <q>Очень классная как человек , как и мастер !!🫶🏻🫶🏻🫶🏻🫶🏻</q>
+                <div class="rev-card__date">13 мая 2024</div>
+              </article>
+              <article class="rev-card">
+                <div class="rev-card__who">
+                  <img class="ava" src="img/reviews/19.jpg" alt="" width="44" height="44">
+                  <div>
+                    <div class="who">Хамзат Ямирзаев</div>
+                    <div class="stars" aria-label="5 из 5">★★★★★</div>
+                  </div>
+                </div>
+                <q>Лучшие в своем деле!</q>
+                <div class="rev-card__date">20 апреля 2024</div>
+              </article>
+              <article class="rev-card">
+                <div class="rev-card__who">
+                  <img class="ava" src="img/reviews/20.jpg" alt="" width="44" height="44">
+                  <div>
+                    <div class="who">Анастасия Гурзанова</div>
+                    <div class="stars" aria-label="5 из 5">★★★★★</div>
+                  </div>
+                </div>
+                <q>Хорошое место )</q>
+                <div class="rev-card__date">14 мая 2024</div>
               </article>
             </div>
           </div>
-          <button class="rev__btn rev__btn--next" type="button" id="revNext" aria-label="Следующий отзыв">→</button>
+          <button class="rev__btn rev__btn--next" type="button" id="revNext" aria-label="Следующие отзывы">→</button>
         </div>
-        <div class="rev__dots" id="revDots"></div>
-        <div class="rev__count" id="revCount">01 — 06</div>
+        <div class="rev__count" id="revCount">1–3 / 20</div>
       </div>
     </section>
+
   </main>
 
   <footer class="foot" id="contacts">
@@ -1657,7 +1796,7 @@
         <div><span>Режим работы</span><b>Ежедневно 10:00 – 22:00</b></div>
         <div class="soc">
           <a href="https://instagram.com/_dr.ruslanovna_?utm_medium=copy_link" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.6" r=".8" fill="currentColor" stroke="none"/></svg></a>
-          <a href="https://yandex.ru/maps/?text=Москва%20Поварская%2010с1" target="_blank" rel="noopener noreferrer" aria-label="Карта"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-4.4-7-10a7 7 0 0114 0c0 5.6-7 10-7 10z"/><circle cx="12" cy="11" r="2.5"/></svg></a>
+          <a href="https://yandex.ru/maps/org/dr_ruslanovna/235793963994/" target="_blank" rel="noopener noreferrer" aria-label="Карта"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-4.4-7-10a7 7 0 0114 0c0 5.6-7 10-7 10z"/><circle cx="12" cy="11" r="2.5"/></svg></a>
         </div>
       </div>
       <div class="still-wrap">
@@ -1858,35 +1997,44 @@
     const revStage = document.getElementById('revStage');
     const revTrack = document.getElementById('revTrack');
     const revSlides = [...revTrack.querySelectorAll('.rev-card')];
-    const revDots = document.getElementById('revDots');
     const revCount = document.getElementById('revCount');
     let revIndex = 0;
     let revTimer = 0;
     let revStartX = 0;
     let revDelta = 0;
 
-    revSlides.forEach((_, i) => {
-      const dot = document.createElement('button');
-      dot.type = 'button';
-      dot.setAttribute('aria-label', 'Отзыв ' + (i + 1));
-      dot.addEventListener('click', () => showReview(i, true));
-      revDots.append(dot);
-    });
+    function reviewsPerView() {
+      if (matchMedia('(max-width: 759px)').matches) return 2;
+      if (matchMedia('(max-width: 1099px)').matches) return 2;
+      return 3;
+    }
 
-    function pad(n) { return String(n).padStart(2, '0'); }
+    function maxReviewIndex() {
+      return Math.max(0, revSlides.length - reviewsPerView());
+    }
 
     function syncReviewHeight() {
-      revStage.style.height = revSlides[revIndex].offsetHeight + 'px';
+      revSlides.forEach((slide) => { slide.style.minHeight = ''; });
+      const visible = revSlides.slice(revIndex, revIndex + reviewsPerView());
+      const height = Math.max(...visible.map((slide) => slide.offsetHeight));
+      visible.forEach((slide) => { slide.style.minHeight = height + 'px'; });
+      revStage.style.height = height + 'px';
     }
 
     function showReview(next, user) {
-      revIndex = (next + revSlides.length) % revSlides.length;
-      revTrack.style.transform = 'translateX(' + (-revIndex * 100) + '%)';
+      const max = maxReviewIndex();
+      if (next > max) revIndex = 0;
+      else if (next < 0) revIndex = max;
+      else revIndex = next;
+      const gap = parseFloat(getComputedStyle(revTrack).gap) || 0;
+      const step = revSlides[0].getBoundingClientRect().width + gap;
+      revTrack.style.transform = 'translateX(' + (-revIndex * step) + 'px)';
       revSlides.forEach((slide, i) => {
-        slide.setAttribute('aria-hidden', i === revIndex ? 'false' : 'true');
+        const on = i >= revIndex && i < revIndex + reviewsPerView();
+        slide.setAttribute('aria-hidden', on ? 'false' : 'true');
       });
-      [...revDots.children].forEach((dot, i) => dot.classList.toggle('is-on', i === revIndex));
-      revCount.textContent = pad(revIndex + 1) + ' — ' + pad(revSlides.length);
+      const last = Math.min(revSlides.length, revIndex + reviewsPerView());
+      revCount.textContent = (revIndex + 1) + '–' + last + ' / ' + revSlides.length;
       syncReviewHeight();
       if (user) restartReviews();
     }
@@ -1929,8 +2077,12 @@
       if (box.bottom < 80 || box.top > innerHeight - 80) return;
       showReview(revIndex + (e.key === 'ArrowRight' ? 1 : -1), true);
     });
-    addEventListener('resize', syncReviewHeight);
+    addEventListener('resize', () => showReview(Math.min(revIndex, maxReviewIndex()), false));
     if (document.fonts) document.fonts.ready.then(syncReviewHeight);
+    revSlides.forEach((slide) => {
+      const img = slide.querySelector('img');
+      if (img && !img.complete) img.addEventListener('load', syncReviewHeight);
+    });
     showReview(0, false);
     restartReviews();
   </script>
