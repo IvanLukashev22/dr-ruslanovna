@@ -510,28 +510,38 @@
     .svc-panel {
       display: grid;
       grid-template-rows: 0fr;
-      transition: grid-template-rows .6s cubic-bezier(.22,1,.36,1);
       margin-top: 0;
+      transition:
+        grid-template-rows .82s cubic-bezier(.16, 1, .3, 1),
+        margin-top .82s cubic-bezier(.16, 1, .3, 1);
     }
     .svc-panel.open {
       grid-template-rows: 1fr;
-      margin-top: 14px;
+      margin-top: 16px;
     }
     .svc-panel:not(.open) { pointer-events: none; }
-    .svc-panel__clip { overflow: hidden; min-height: 0; padding-top: 8px; }
+    .svc-panel__clip { overflow: hidden; min-height: 0; padding-top: 10px; }
     .svc-panel__sheet {
       background: #f0ddd6;
       border-radius: 24px;
       padding: 20px 24px 18px;
       transform-origin: var(--ox, 50%) 0;
-      transform: translateY(-10px) scaleY(.92);
+      transform: translateY(-18px) scale(.975);
       opacity: 0;
-      transition: transform .55s cubic-bezier(.22,1,.36,1), opacity .4s;
+      filter: blur(2px);
+      transition:
+        transform .78s cubic-bezier(.16, 1, .3, 1) .04s,
+        opacity .55s ease .08s,
+        filter .55s ease .08s;
       position: relative;
     }
     .svc-panel.open .svc-panel__sheet {
       transform: none;
       opacity: 1;
+      filter: none;
+    }
+    .svc-panel.is-swap .svc-panel__sheet {
+      animation: sheetSwap .46s cubic-bezier(.16, 1, .3, 1);
     }
     .svc-panel__sheet::before {
       content: "";
@@ -541,8 +551,38 @@
       width: 14px;
       height: 14px;
       background: #f0ddd6;
-      transform: translateX(-50%) rotate(45deg);
+      transform: translateX(-50%) rotate(45deg) scale(.4);
       border-radius: 3px;
+      opacity: 0;
+      transition: transform .5s cubic-bezier(.16, 1, .3, 1) .16s, opacity .35s ease .16s, left .45s cubic-bezier(.16, 1, .3, 1);
+    }
+    .svc-panel.open .svc-panel__sheet::before {
+      transform: translateX(-50%) rotate(45deg) scale(1);
+      opacity: 1;
+    }
+    .svc-panel.open .plist-head,
+    .svc-panel.open .plist li,
+    .svc-panel.open .plist-col h4,
+    .svc-panel.open .btn {
+      animation: priceRise .62s cubic-bezier(.16, 1, .3, 1) both;
+    }
+    .svc-panel.open .plist-head { animation-delay: .12s; }
+    .svc-panel.open .plist-col h4 { animation-delay: .16s; }
+    .svc-panel.open .plist li:nth-child(1) { animation-delay: .18s; }
+    .svc-panel.open .plist li:nth-child(2) { animation-delay: .24s; }
+    .svc-panel.open .plist li:nth-child(3) { animation-delay: .3s; }
+    .svc-panel.open .plist li:nth-child(4) { animation-delay: .36s; }
+    .svc-panel.open .plist li:nth-child(5) { animation-delay: .42s; }
+    .svc-panel.open .plist li:nth-child(6) { animation-delay: .48s; }
+    .svc-panel.open .btn { animation-delay: .34s; }
+    @keyframes priceRise {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: none; }
+    }
+    @keyframes sheetSwap {
+      0% { opacity: 1; transform: none; filter: none; }
+      40% { opacity: 0; transform: translateY(8px); filter: blur(1px); }
+      100% { opacity: 1; transform: none; filter: none; }
     }
     .svc-panel__top {
       display: flex;
@@ -1600,8 +1640,29 @@
     const svcExtra = document.querySelector('.svc-extra');
     const phoneMq = matchMedia('(max-width: 759px)');
 
+    let closeTimer = 0;
+    let openTimer = 0;
+    let animToken = 0;
+
+    function panelAnchor(card) {
+      if (card && svcExtra.contains(card)) return svcExtra;
+      if (card && phoneMq.matches && svcGrid.contains(card)) {
+        const gridCards = [...svcGrid.querySelectorAll('.svc-card')];
+        const idx = gridCards.indexOf(card);
+        return idx < 4 && idx % 2 === 0 ? gridCards[idx + 1] : card;
+      }
+      return svcGrid;
+    }
+
+    function placePanel(card) {
+      const anchor = panelAnchor(card);
+      if (anchor.nextElementSibling === svcPanel) return false;
+      anchor.after(svcPanel);
+      return true;
+    }
+
     function restorePanel() {
-      svcGrid.after(svcPanel);
+      if (svcGrid.nextElementSibling !== svcPanel) svcGrid.after(svcPanel);
     }
 
     function setOrigin(card) {
@@ -1612,45 +1673,79 @@
       sheet.style.setProperty('--ox', Math.min(92, Math.max(8, x)) + '%');
     }
 
-    function closePrices() {
-      openPrice = null;
-      svcPanel.classList.remove('open');
-      svcPanel.setAttribute('aria-hidden', 'true');
-      setTimeout(restorePanel, motionOk ? 620 : 0);
-      cards.forEach((card) => {
-        card.classList.remove('is-open');
-        card.setAttribute('aria-expanded', 'false');
-      });
-    }
-
-    function openPrices(card) {
-      const key = card.dataset.price;
-      const tpl = document.getElementById('tpl-' + key);
-      if (openPrice === key) {
-        closePrices();
-        return;
-      }
-      openPrice = key;
-      plistSlot.replaceChildren(tpl.content.cloneNode(true));
-      if (svcExtra.contains(card)) {
-        svcExtra.after(svcPanel);
-      } else if (phoneMq.matches && svcGrid.contains(card)) {
-        const gridCards = [...svcGrid.querySelectorAll('.svc-card')];
-        const idx = gridCards.indexOf(card);
-        const rowEnd = idx < 4 && idx % 2 === 0 ? gridCards[idx + 1] : card;
-        rowEnd.after(svcPanel);
-      } else restorePanel();
+    function markCards(card) {
       cards.forEach((item) => {
         const on = item === card;
         item.classList.toggle('is-open', on);
         item.setAttribute('aria-expanded', on ? 'true' : 'false');
       });
-      svcPanel.classList.add('open');
-      svcPanel.setAttribute('aria-hidden', 'false');
-      requestAnimationFrame(() => {
+    }
+
+    function revealPanel(card) {
+      const moved = placePanel(card);
+      svcPanel.classList.remove('open', 'is-swap');
+      void svcPanel.offsetHeight;
+      const token = ++animToken;
+      const start = () => {
+        if (token !== animToken) return;
+        svcPanel.classList.add('open');
+        svcPanel.setAttribute('aria-hidden', 'false');
         setOrigin(card);
-        svcPanel.scrollIntoView({ behavior: motionOk ? 'smooth' : 'auto', block: 'nearest' });
-      });
+        const rect = svcPanel.getBoundingClientRect();
+        if (rect.bottom > innerHeight - 18 || rect.top < 64) {
+          svcPanel.scrollIntoView({ behavior: motionOk ? 'smooth' : 'auto', block: 'nearest' });
+        }
+      };
+      if (!motionOk) start();
+      else if (moved) requestAnimationFrame(() => requestAnimationFrame(start));
+      else requestAnimationFrame(start);
+    }
+
+    function closePrices() {
+      openPrice = null;
+      animToken += 1;
+      clearTimeout(closeTimer);
+      clearTimeout(openTimer);
+      svcPanel.classList.remove('open', 'is-swap');
+      svcPanel.setAttribute('aria-hidden', 'true');
+      closeTimer = setTimeout(restorePanel, motionOk ? 860 : 0);
+      markCards(null);
+    }
+
+    function openPrices(card) {
+      const key = card.dataset.price;
+      const tpl = document.getElementById('tpl-' + key);
+      if (!tpl) return;
+      if (openPrice === key) {
+        closePrices();
+        return;
+      }
+      const switching = Boolean(openPrice) && svcPanel.classList.contains('open');
+      const homeChanged = panelAnchor(card) !== svcPanel.previousElementSibling;
+      openPrice = key;
+      markCards(card);
+      clearTimeout(closeTimer);
+      clearTimeout(openTimer);
+      if (switching && homeChanged) {
+        animToken += 1;
+        svcPanel.classList.remove('open', 'is-swap');
+        svcPanel.setAttribute('aria-hidden', 'true');
+        openTimer = setTimeout(() => {
+          plistSlot.replaceChildren(tpl.content.cloneNode(true));
+          revealPanel(card);
+        }, motionOk ? 460 : 0);
+        return;
+      }
+      if (switching) {
+        plistSlot.replaceChildren(tpl.content.cloneNode(true));
+        svcPanel.classList.remove('is-swap');
+        void svcPanel.offsetHeight;
+        svcPanel.classList.add('is-swap');
+        setOrigin(card);
+        return;
+      }
+      plistSlot.replaceChildren(tpl.content.cloneNode(true));
+      revealPanel(card);
     }
 
     cards.forEach((card) => card.addEventListener('click', () => openPrices(card)));
@@ -1659,14 +1754,7 @@
     addEventListener('resize', () => {
       const current = document.querySelector('.svc-card.is-open');
       if (!current) return;
-      if (svcExtra.contains(current)) {
-        svcExtra.after(svcPanel);
-      } else if (phoneMq.matches && svcGrid.contains(current)) {
-        const gridCards = [...svcGrid.querySelectorAll('.svc-card')];
-        const idx = gridCards.indexOf(current);
-        const rowEnd = idx < 4 && idx % 2 === 0 ? gridCards[idx + 1] : current;
-        rowEnd.after(svcPanel);
-      } else restorePanel();
+      placePanel(current);
       setOrigin(current);
     });
   </script>
