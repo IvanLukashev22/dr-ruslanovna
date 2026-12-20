@@ -409,16 +409,25 @@
       transform: scaleX(1);
       transition: transform .9s cubic-bezier(.22,1,.36,1);
     }
+    .svc-lead {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13.5px;
+      font-weight: 300;
+      margin: -12px 0 20px;
+    }
     .svc {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
       gap: 14px;
     }
-    .svc a {
+    .svc-card {
       background: var(--paper);
       border-radius: 20px;
       overflow: hidden;
       box-shadow: 0 14px 34px rgba(92,78,69,.06);
+      text-align: left;
+      width: 100%;
       transition: transform .55s cubic-bezier(.22,1,.36,1), box-shadow .55s;
     }
     .svc img {
@@ -436,21 +445,30 @@
       transform: none;
       filter: none;
     }
-    .svc.is-in a:nth-child(2) img { transition-delay: .08s; }
-    .svc.is-in a:nth-child(3) img { transition-delay: .16s; }
-    .svc.is-in a:nth-child(4) img { transition-delay: .24s; }
-    .svc.is-in a:nth-child(5) img { transition-delay: .32s; }
+    .svc.is-in .svc-card:nth-child(2) img { transition-delay: .08s; }
+    .svc.is-in .svc-card:nth-child(3) img { transition-delay: .16s; }
+    .svc.is-in .svc-card:nth-child(4) img { transition-delay: .24s; }
+    .svc.is-in .svc-card:nth-child(5) img { transition-delay: .32s; }
     @media (hover: hover) and (pointer: fine) {
-      .svc a:hover {
+      .svc-card:hover {
         transform: translateY(-6px);
         box-shadow: 0 22px 40px rgba(92,78,69,.12);
       }
-      .svc.is-in a:hover img { transform: scale(1.06); }
-      .svc a:hover .go {
+      .svc.is-in .svc-card:hover img { transform: scale(1.06); }
+      .svc-card:hover .go {
         transform: rotate(-40deg);
         background: var(--btn);
         color: #fff;
       }
+    }
+    .svc-card.is-open {
+      box-shadow: 0 18px 36px rgba(92,78,69,.14);
+      outline: 1px solid rgba(196,160,144,.45);
+    }
+    .svc-card.is-open .go {
+      transform: rotate(90deg);
+      background: var(--btn);
+      color: #fff;
     }
     .svc img.svc-head { object-position: 50% 8%; }
     .svc__meta {
@@ -470,6 +488,76 @@
       flex-shrink: 0;
       transition: transform .45s cubic-bezier(.22,1,.36,1), background .35s, color .35s;
     }
+    .svc-extra {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .svc-extra .svc-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 16px 16px 18px;
+      border-radius: 18px;
+    }
+    .svc-extra h3 { font-size: 18px; }
+    .svc-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows .6s cubic-bezier(.22,1,.36,1);
+      margin-top: 0;
+    }
+    .svc-panel.open {
+      grid-template-rows: 1fr;
+      margin-top: 14px;
+    }
+    .svc-panel:not(.open) { pointer-events: none; }
+    .svc-panel__clip { overflow: hidden; min-height: 0; padding-top: 8px; }
+    .svc-panel__sheet {
+      background: #f0ddd6;
+      border-radius: 24px;
+      padding: 20px 24px 18px;
+      transform-origin: var(--ox, 50%) 0;
+      transform: translateY(-10px) scaleY(.92);
+      opacity: 0;
+      transition: transform .55s cubic-bezier(.22,1,.36,1), opacity .4s;
+      position: relative;
+    }
+    .svc-panel.open .svc-panel__sheet {
+      transform: none;
+      opacity: 1;
+    }
+    .svc-panel__sheet::before {
+      content: "";
+      position: absolute;
+      top: -7px;
+      left: var(--ox, 50%);
+      width: 14px;
+      height: 14px;
+      background: #f0ddd6;
+      transform: translateX(-50%) rotate(45deg);
+      border-radius: 3px;
+    }
+    .svc-panel__top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 4px;
+    }
+    .plist-slot { flex: 1; min-width: 0; }
+    .svc-extra p { font-size: 12.5px; color: var(--muted); margin-top: 3px; }
+    .svc-close {
+      width: 34px; height: 34px; border-radius: 50%;
+      background: rgba(255,247,242,.7);
+      color: var(--ink);
+      display: grid; place-items: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+    .svc-panel .btn { margin-top: 8px; }
 
     /* ===== ABOUT ===== */
     .about { background: var(--cream-2); padding: 8px 0 64px; }
@@ -590,47 +678,9 @@
     .who { font-size: 12.5px; font-weight: 500; }
     .stars { color: var(--btn); font-size: 11px; letter-spacing: 1px; }
 
-    /* ===== PRICE LIST ===== */
-    .plist-sec { background: var(--cream-2); padding: 8px 0 64px; }
-    .plist-lead {
-      text-align: center;
-      color: var(--muted);
-      font-size: 14.5px;
-      margin: -12px 0 20px;
-      font-weight: 300;
-    }
-    .plist-nav {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 8px;
-      margin: 0 0 28px;
-    }
-    .plist-nav a {
-      border-radius: 999px;
-      padding: 8px 14px;
-      font-size: 12.5px;
-      background: #ead9d0;
-      color: var(--muted);
-      transition: background .3s, color .3s, transform .3s;
-    }
-    .plist-nav a:hover { transform: translateY(-1px); }
-    .plist-nav a:hover {
-      background: #e2cdc3;
-      color: var(--ink);
-    }
-    .plist-menu {
-      background: #f0ddd6;
-      border-radius: 28px;
-      padding: 10px 8px 18px;
-    }
-    .plist-block {
-      padding: 28px 32px 8px;
-      scroll-margin-top: 20px;
-    }
-    .plist-block + .plist-block {
-      border-top: 1px solid var(--line);
-    }
+    /* ===== PRICE LIST (inside cards) ===== */
+    .plist-block { display: none; }
+    .plist-block.show { display: block; }
     .plist-head {
       display: flex;
       align-items: baseline;
@@ -653,7 +703,7 @@
     .plist {
       list-style: none;
       margin: 8px 0 12px;
-      max-width: 560px;
+      max-width: none;
     }
     .plist-duo .plist,
     .plist-wide .plist { max-width: none; }
@@ -677,13 +727,13 @@
       align-self: center;
       margin-bottom: 6px;
     }
-    .plist-block.is-in li::after {
+    .plist-block.show li::after {
       transform: scaleX(1);
       transition: transform .8s cubic-bezier(.22,1,.36,1);
     }
-    .plist-block.is-in li:nth-child(2)::after { transition-delay: .05s; }
-    .plist-block.is-in li:nth-child(3)::after { transition-delay: .1s; }
-    .plist-block.is-in li:nth-child(4)::after { transition-delay: .15s; }
+    .plist-block.show li:nth-child(2)::after { transition-delay: .05s; }
+    .plist-block.show li:nth-child(3)::after { transition-delay: .1s; }
+    .plist-block.show li:nth-child(4)::after { transition-delay: .15s; }
     .plist li:last-child { border-bottom: 0; }
     .plist .nm {
       font-size: 15px;
@@ -713,7 +763,7 @@
       order: 3;
       clip-path: inset(0 0 0 100%);
     }
-    .plist-block.is-in .sum {
+    .plist-block.show .sum {
       clip-path: inset(0);
       transition: clip-path .7s cubic-bezier(.22,1,.36,1) .15s;
     }
@@ -838,7 +888,7 @@
       .hero__copy { padding: 96px 0 48px; }
       .hero__orchids { display: none; }
       .svc { grid-template-columns: 1fr 1fr; }
-      .svc a:nth-child(5) { grid-column: 1 / -1; }
+      .svc .svc-card:nth-child(5) { grid-column: 1 / -1; }
       .foot__grid, .rev__row { grid-template-columns: 1fr; }
       .still-wrap::after {
         background: linear-gradient(180deg,
@@ -949,27 +999,34 @@
         overflow: visible;
         scroll-snap-type: none;
       }
-      .svc a {
+      .svc-lead { font-size: 12.5px; margin: -6px 0 14px; }
+      .svc-card {
         flex: none;
         max-width: none;
         border-radius: 16px;
         box-shadow: 0 8px 22px rgba(92,78,69,.07);
       }
-      .svc a:nth-child(5) {
+      .svc .svc-card:nth-child(5) {
         grid-column: 1 / -1;
         display: grid;
         grid-template-columns: 1.05fr 1fr;
         align-items: stretch;
       }
-      .svc a:nth-child(5) img {
+      .svc .svc-panel { grid-column: 1 / -1; }
+      .svc .svc-card:nth-child(5) img {
         aspect-ratio: auto;
         height: 100%;
         min-height: 112px;
       }
-      .svc a:nth-child(5) .svc__meta {
+      .svc .svc-card:nth-child(5) .svc__meta {
         align-items: center;
         padding: 14px 14px 14px 4px;
       }
+      .svc-extra { grid-template-columns: 1fr; gap: 8px; }
+      .svc-extra .svc-card { padding: 13px 12px 13px 14px; }
+      .svc-extra h3 { font-size: 16px; }
+      .svc-panel__sheet { padding: 16px 14px 14px; border-radius: 18px; }
+      .svc-panel__sheet::before { width: 12px; height: 12px; top: -6px; }
       .svc img {
         aspect-ratio: 1 / 1;
         object-fit: cover;
@@ -990,32 +1047,6 @@
       .svc p { font-size: 11.5px; margin-top: 2px; }
       .go { width: 26px; height: 26px; font-size: 12px; }
 
-      .plist-sec { padding: 2px 0 24px; }
-      .plist-lead {
-        font-size: 12.5px;
-        margin: -4px 0 12px;
-        padding: 0;
-        line-height: 1.4;
-      }
-      .plist-nav {
-        flex-wrap: nowrap;
-        justify-content: flex-start;
-        overflow-x: auto;
-        gap: 6px;
-        margin: 0 0 12px;
-        padding: 0 0 4px;
-        width: auto;
-        scrollbar-width: none;
-        -webkit-overflow-scrolling: touch;
-      }
-      .plist-nav::-webkit-scrollbar { display: none; }
-      .plist-nav a {
-        flex-shrink: 0;
-        padding: 6px 11px;
-        font-size: 11.5px;
-      }
-      .plist-menu { border-radius: 18px; padding: 4px 2px 10px; }
-      .plist-block { padding: 14px 14px 4px; scroll-margin-top: 12px; }
       .plist-block h3 { font-size: 20px; }
       .plist-note { font-size: 10px; letter-spacing: .1em; }
       .plist-duo { grid-template-columns: 1fr; gap: 0; }
@@ -1138,7 +1169,7 @@
         <a href="#services">Услуги</a>
         <a href="#about">О косметологе</a>
         <a href="#reviews">Отзывы</a>
-        <a href="#prices">Цены</a>
+        <a href="#services">Цены</a>
         <a href="#contacts">Контакты</a>
       </nav>
       <a class="book-mini" href="https://instagram.com/_dr.ruslanovna_?utm_medium=copy_link" target="_blank" rel="noopener noreferrer">
@@ -1156,7 +1187,7 @@
       <a href="#services">Услуги</a>
       <a href="#about">О косметологе</a>
       <a href="#reviews">Отзывы</a>
-      <a href="#prices">Цены</a>
+          <a href="#services">Цены</a>
       <a href="#contacts">Контакты</a>
     </nav>
     <a class="btn" href="https://instagram.com/_dr.ruslanovna_?utm_medium=copy_link" target="_blank" rel="noopener noreferrer">Записаться в Direct →</a>
@@ -1203,62 +1234,70 @@
     <section class="block" id="services">
       <div class="wrap">
         <h2 class="h2 serif" data-in>Услуги</h2>
+        <p class="svc-lead">Нажмите на карточку — цены выедут прямо из неё</p>
         <div class="svc" data-in>
-          <a href="#price-lips">
+          <button class="svc-card" type="button" data-price="lips" aria-expanded="false">
             <img src="assets/tender-lips.jpg?v=13" alt="Увеличение губ">
             <div class="svc__meta">
               <div><h3 class="serif">Увеличение губ</h3><p>от 13 000 ₽</p></div>
               <span class="go">→</span>
             </div>
-          </a>
-          <a href="#price-contour">
+          </button>
+          <button class="svc-card" type="button" data-price="contour" aria-expanded="false">
             <img class="svc-head" src="assets/tender-contour.jpg?v=16" alt="Контурная пластика">
             <div class="svc__meta">
               <div><h3 class="serif">Контурная пластика</h3><p>от 13 000 ₽</p></div>
               <span class="go">→</span>
             </div>
-          </a>
-          <a href="#price-bio">
+          </button>
+          <button class="svc-card" type="button" data-price="bio" aria-expanded="false">
             <img src="assets/tender-bio.jpg?v=13" alt="Биоревитализация">
             <div class="svc__meta">
               <div><h3 class="serif">Биоревитализация</h3><p>от 8 500 ₽</p></div>
               <span class="go">→</span>
             </div>
-          </a>
-          <a href="#price-botox">
+          </button>
+          <button class="svc-card" type="button" data-price="botox" aria-expanded="false">
             <img src="assets/tender-botox.jpg?v=13" alt="Ботокс">
             <div class="svc__meta">
               <div><h3 class="serif">Ботокс</h3><p>от 9 500 ₽</p></div>
               <span class="go">→</span>
             </div>
-          </a>
-          <a href="#price-fullface">
+          </button>
+          <button class="svc-card" type="button" data-price="fullface" aria-expanded="false">
             <img src="assets/tender-fullface.jpg?v=13" alt="Full face">
             <div class="svc__meta">
               <div><h3 class="serif">Full face</h3><p>от 45 000 ₽</p></div>
               <span class="go">→</span>
             </div>
-          </a>
+          </button>
         </div>
-      </div>
-    </section>
 
-    <section class="plist-sec" id="prices">
-      <div class="wrap">
-        <h2 class="h2 serif" data-in>Прайс</h2>
-        <p class="plist-lead">Актуальные цены. Другие препараты — по запросу на консультации.</p>
-        <nav class="plist-nav" aria-label="Разделы прайса">
-          <a href="#price-lips">Губы</a>
-          <a href="#price-contour">Контур</a>
-          <a href="#price-fullface">Full face</a>
-          <a href="#price-botox">Ботокс</a>
-          <a href="#price-lipolytic">Липолитик</a>
-          <a href="#price-bio">Биоревитализация</a>
-          <a href="#price-hair">Волосы</a>
-        </nav>
+        <div class="svc-extra">
+          <button class="svc-card" type="button" data-price="lipolytic" aria-expanded="false">
+            <div><h3 class="serif">Липолитик</h3><p>от 6 500 ₽</p></div>
+            <span class="go">→</span>
+          </button>
+          <button class="svc-card" type="button" data-price="hair" aria-expanded="false">
+            <div><h3 class="serif">Мезотерапия волос</h3><p>от 5 500 ₽</p></div>
+            <span class="go">→</span>
+          </button>
+        </div>
 
-        <div class="plist-menu">
-          <article class="plist-block" id="price-lips" data-in>
+        <div class="svc-panel" id="svcPanel" aria-hidden="true">
+          <div class="svc-panel__clip">
+            <div class="svc-panel__sheet">
+              <div class="svc-panel__top">
+                <div class="plist-slot" id="plistSlot"></div>
+                <button class="svc-close" type="button" id="svcClose" aria-label="Закрыть цены">×</button>
+              </div>
+              <a class="btn" href="https://instagram.com/_dr.ruslanovna_?utm_medium=copy_link" target="_blank" rel="noopener noreferrer">Записаться →</a>
+            </div>
+          </div>
+        </div>
+
+        <template id="tpl-lips">
+          <article class="plist-block show">
             <div class="plist-head">
               <h3 class="serif">Увеличение губ</h3>
               <span class="plist-note">1 мл</span>
@@ -1269,8 +1308,10 @@
               <li><span class="nm">Neauvia Intense Lips <i>Италия</i></span><span class="sum">22 000 ₽</span></li>
             </ul>
           </article>
+        </template>
 
-          <article class="plist-block" id="price-contour" data-in>
+        <template id="tpl-contour">
+          <article class="plist-block show">
             <div class="plist-head">
               <h3 class="serif">Контурная пластика</h3>
               <span class="plist-note">1 мл</span>
@@ -1299,8 +1340,10 @@
               </div>
             </div>
           </article>
+        </template>
 
-          <article class="plist-block" id="price-fullface" data-in>
+        <template id="tpl-fullface">
+          <article class="plist-block show">
             <div class="plist-head">
               <h3 class="serif">Full face под ключ</h3>
             </div>
@@ -1309,8 +1352,10 @@
               <li><span class="nm">Франция</span><span class="sum">от 85 000 ₽</span></li>
             </ul>
           </article>
+        </template>
 
-          <article class="plist-block" id="price-botox" data-in>
+        <template id="tpl-botox">
+          <article class="plist-block show">
             <div class="plist-head">
               <h3 class="serif">Ботокс</h3>
             </div>
@@ -1322,8 +1367,10 @@
               <li><span class="nm">Ботокс full face</span><span class="sum">20 000 ₽</span></li>
             </ul>
           </article>
+        </template>
 
-          <article class="plist-block" id="price-lipolytic" data-in>
+        <template id="tpl-lipolytic">
+          <article class="plist-block show">
             <div class="plist-head">
               <h3 class="serif">Липолитик</h3>
             </div>
@@ -1333,8 +1380,10 @@
               <li><span class="nm">Пептидный коктейль</span><span class="sum">15 000 ₽</span></li>
             </ul>
           </article>
+        </template>
 
-          <article class="plist-block plist-wide" id="price-bio" data-in>
+        <template id="tpl-bio">
+          <article class="plist-block plist-wide show">
             <div class="plist-head">
               <h3 class="serif">Биоревитализация</h3>
             </div>
@@ -1350,8 +1399,10 @@
               <li><span class="nm">Другие препараты</span><span class="sum">по запросу</span></li>
             </ul>
           </article>
+        </template>
 
-          <article class="plist-block" id="price-hair" data-in>
+        <template id="tpl-hair">
+          <article class="plist-block show">
             <div class="plist-head">
               <h3 class="serif">Мезотерапия волос</h3>
             </div>
@@ -1360,7 +1411,7 @@
               <li><span class="nm">Италия</span><span class="sum">10 000 ₽</span></li>
             </ul>
           </article>
-        </div>
+        </template>
       </div>
     </section>
 
@@ -1448,7 +1499,7 @@
           <a href="#services">Услуги</a>
           <a href="#about">О косметологе</a>
           <a href="#reviews">Отзывы</a>
-          <a href="#prices">Цены</a>
+          <a href="#services">Цены</a>
           <a href="#contacts">Контакты</a>
         </nav>
         <p class="script" data-in>Будь красивой ♡</p>
@@ -1498,6 +1549,80 @@
     range.addEventListener('input', () => set(range.value));
     addEventListener('resize', () => set(range.value));
     set(50);
+
+    const svcPanel = document.getElementById('svcPanel');
+    const plistSlot = document.getElementById('plistSlot');
+    const cards = document.querySelectorAll('.svc-card');
+    let openPrice = null;
+    const svcGrid = document.querySelector('.svc');
+    const svcExtra = document.querySelector('.svc-extra');
+    const phoneMq = matchMedia('(max-width: 759px)');
+
+    function restorePanel() {
+      svcExtra.after(svcPanel);
+    }
+
+    function setOrigin(card) {
+      const sheet = svcPanel.querySelector('.svc-panel__sheet');
+      const c = card.getBoundingClientRect();
+      const p = svcPanel.getBoundingClientRect();
+      const x = ((c.left + c.width / 2) - p.left) / Math.max(p.width, 1) * 100;
+      sheet.style.setProperty('--ox', Math.min(92, Math.max(8, x)) + '%');
+    }
+
+    function closePrices() {
+      openPrice = null;
+      svcPanel.classList.remove('open');
+      svcPanel.setAttribute('aria-hidden', 'true');
+      setTimeout(restorePanel, motionOk ? 620 : 0);
+      cards.forEach((card) => {
+        card.classList.remove('is-open');
+        card.setAttribute('aria-expanded', 'false');
+      });
+    }
+
+    function openPrices(card) {
+      const key = card.dataset.price;
+      const tpl = document.getElementById('tpl-' + key);
+      if (openPrice === key) {
+        closePrices();
+        return;
+      }
+      openPrice = key;
+      plistSlot.replaceChildren(tpl.content.cloneNode(true));
+      if (phoneMq.matches && svcGrid.contains(card)) {
+        const gridCards = [...svcGrid.querySelectorAll('.svc-card')];
+        const idx = gridCards.indexOf(card);
+        const rowEnd = idx < 4 && idx % 2 === 0 ? gridCards[idx + 1] : card;
+        rowEnd.after(svcPanel);
+      } else restorePanel();
+      cards.forEach((item) => {
+        const on = item === card;
+        item.classList.toggle('is-open', on);
+        item.setAttribute('aria-expanded', on ? 'true' : 'false');
+      });
+      svcPanel.classList.add('open');
+      svcPanel.setAttribute('aria-hidden', 'false');
+      requestAnimationFrame(() => {
+        setOrigin(card);
+        svcPanel.scrollIntoView({ behavior: motionOk ? 'smooth' : 'auto', block: 'nearest' });
+      });
+    }
+
+    cards.forEach((card) => card.addEventListener('click', () => openPrices(card)));
+    document.getElementById('svcClose').addEventListener('click', closePrices);
+    addEventListener('keydown', (e) => { if (e.key === 'Escape') closePrices(); });
+    addEventListener('resize', () => {
+      const current = document.querySelector('.svc-card.is-open');
+      if (!current) return;
+      if (phoneMq.matches && svcGrid.contains(current)) {
+        const gridCards = [...svcGrid.querySelectorAll('.svc-card')];
+        const idx = gridCards.indexOf(current);
+        const rowEnd = idx < 4 && idx % 2 === 0 ? gridCards[idx + 1] : current;
+        rowEnd.after(svcPanel);
+      } else restorePanel();
+      setOrigin(current);
+    });
   </script>
 </body>
 </html>
