@@ -470,7 +470,11 @@
       background: var(--btn);
       color: #fff;
     }
-    .svc img.svc-head { object-position: 50% 8%; }
+    .svc img.svc-lips { object-position: 58% 38%; }
+    .svc img.svc-head { object-position: 58% 16%; }
+    .svc img.svc-bio { object-position: 78% 48%; }
+    .svc img.svc-botox { object-position: 34% 22%; }
+    .svc img.svc-face { object-position: 42% 14%; }
     .svc__meta {
       padding: 12px 14px 14px;
       display: flex;
@@ -581,7 +585,7 @@
       top: 0; right: 0; bottom: 0;
       width: 58%;
       object-fit: cover;
-      object-position: 50% 10%;
+      object-position: 58% 8%;
       -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 32%);
       mask-image: linear-gradient(90deg, transparent 0%, #000 32%);
     }
@@ -1051,7 +1055,11 @@
         filter: none;
         transition: transform .45s cubic-bezier(.22,1,.36,1);
       }
-      .svc img.svc-head { object-position: 50% 8%; }
+      .svc img.svc-lips { object-position: 58% 40%; }
+      .svc img.svc-head { object-position: 58% 14%; }
+      .svc img.svc-bio { object-position: 80% 46%; }
+      .svc img.svc-botox { object-position: 32% 20%; }
+      .svc img.svc-face { object-position: 40% 12%; }
       .svc.is-in img {
         clip-path: none;
         transform: none;
@@ -1087,7 +1095,7 @@
         height: 200px;
         opacity: 1;
         object-fit: cover;
-        object-position: 50% 12%;
+        object-position: 52% 10%;
         -webkit-mask-image: none;
         mask-image: none;
       }
@@ -1253,35 +1261,35 @@
         <p class="svc-lead">Нажмите на карточку — цены выедут прямо из неё</p>
         <div class="svc" data-in>
           <button class="svc-card" type="button" data-price="lips" aria-expanded="false">
-            <img src="assets/tender-lips.jpg?v=13" alt="Увеличение губ">
+            <img class="svc-lips" src="assets/tender-lips.jpg?v=20" alt="Увеличение губ">
             <div class="svc__meta">
               <div><h3 class="serif">Увеличение губ</h3><p>от 13 000 ₽</p></div>
               <span class="go">→</span>
             </div>
           </button>
           <button class="svc-card" type="button" data-price="contour" aria-expanded="false">
-            <img class="svc-head" src="assets/tender-contour.jpg?v=16" alt="Контурная пластика">
+            <img class="svc-head" src="assets/tender-contour.jpg?v=20" alt="Контурная пластика">
             <div class="svc__meta">
               <div><h3 class="serif">Контурная пластика</h3><p>от 13 000 ₽</p></div>
               <span class="go">→</span>
             </div>
           </button>
           <button class="svc-card" type="button" data-price="bio" aria-expanded="false">
-            <img src="assets/tender-bio.jpg?v=13" alt="Биоревитализация">
+            <img class="svc-bio" src="assets/tender-bio.jpg?v=20" alt="Биоревитализация">
             <div class="svc__meta">
               <div><h3 class="serif">Биоревитализация</h3><p>от 8 500 ₽</p></div>
               <span class="go">→</span>
             </div>
           </button>
           <button class="svc-card" type="button" data-price="botox" aria-expanded="false">
-            <img src="assets/tender-botox.jpg?v=13" alt="Ботокс">
+            <img class="svc-botox" src="assets/tender-botox.jpg?v=20" alt="Ботокс">
             <div class="svc__meta">
               <div><h3 class="serif">Ботокс</h3><p>от 9 500 ₽</p></div>
               <span class="go">→</span>
             </div>
           </button>
           <button class="svc-card" type="button" data-price="fullface" aria-expanded="false">
-            <img src="assets/tender-fullface.jpg?v=13" alt="Full face">
+            <img class="svc-face" src="assets/tender-fullface.jpg?v=20" alt="Full face">
             <div class="svc__meta">
               <div><h3 class="serif">Full face</h3><p>от 45 000 ₽</p></div>
               <span class="go">→</span>
@@ -1434,7 +1442,7 @@
     <section class="about" id="about">
       <div class="wrap duo">
         <article class="about-card">
-          <img class="about-card__bg" src="assets/tender-portrait.jpg?v=12" alt="">
+          <img class="about-card__bg" src="assets/tender-portrait.jpg?v=20" alt="">
           <div class="about-card__copy">
             <h2 class="serif">О косметологе</h2>
             <p>Я — врач-косметолог с медицинским образованием и опытом работы более 7 лет. Моя цель — подчеркнуть вашу естественную красоту и сохранить молодость кожи.</p>
@@ -1624,7 +1632,9 @@
       }
       openPrice = key;
       plistSlot.replaceChildren(tpl.content.cloneNode(true));
-      if (phoneMq.matches && svcGrid.contains(card)) {
+      if (svcExtra.contains(card)) {
+        svcExtra.after(svcPanel);
+      } else if (phoneMq.matches && svcGrid.contains(card)) {
         const gridCards = [...svcGrid.querySelectorAll('.svc-card')];
         const idx = gridCards.indexOf(card);
         const rowEnd = idx < 4 && idx % 2 === 0 ? gridCards[idx + 1] : card;
@@ -1649,7 +1659,9 @@
     addEventListener('resize', () => {
       const current = document.querySelector('.svc-card.is-open');
       if (!current) return;
-      if (phoneMq.matches && svcGrid.contains(current)) {
+      if (svcExtra.contains(current)) {
+        svcExtra.after(svcPanel);
+      } else if (phoneMq.matches && svcGrid.contains(current)) {
         const gridCards = [...svcGrid.querySelectorAll('.svc-card')];
         const idx = gridCards.indexOf(current);
         const rowEnd = idx < 4 && idx % 2 === 0 ? gridCards[idx + 1] : current;
